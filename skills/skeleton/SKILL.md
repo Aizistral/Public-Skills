@@ -1,6 +1,7 @@
 ---
 name: skeleton
 description: Sketch an implementation in source so you can inspect its structure and contracts before full implementation.
+disable-model-invocation: true
 ---
 
 # Skeleton
