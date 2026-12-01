@@ -30,4 +30,4 @@ The forks came from the private repositories they were developed in, without the
 
 ## Licence
 
-[MIT](LICENSE). The copies and forks are the work of Matt Pocock, used under the same licence. Further credit is in a `CREDITS.md` beside the skill it concerns.
+[MIT](LICENSE). The copies and forks are the work of Matt Pocock, used under the same licence.
