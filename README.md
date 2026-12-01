@@ -26,6 +26,9 @@ The forks came from the private repositories they were developed in, without the
 ## Maintaining
 
 - **A skill here names nothing private:** no machine, account or internal project of its author, and no skill that is not in this repository. What a project or a machine adds belongs in that project's guide or that machine's instructions.
+- **Issues and ADRs name nothing private either,** and each stands without private material.
+- **An issue may cite private background by an anonymous identifier,** such as a T3 Code thread ID: an opaque ID that tells a stranger nothing and that only the maintainer's agents can resolve. Issues are the maintainer's own work, so the background helps there. Give the bare identifier with a neutral description, never its title, a host name or a link that names a project.
+- **An ADR cites nothing private at all,** not even by identifier: a reader without access to the maintainer's conversations must be able to follow it in full.
 - **Refresh the copies deliberately:** compare the upstream changes before copying them over. A fork is never overwritten by a refresh.
 
 ## Licence
