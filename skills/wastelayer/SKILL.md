@@ -18,7 +18,7 @@ Before parallel implementation, dispatch a compatibility aligner to assess ticke
 
 ## Brief and dispatch
 
-Give each agent its task, applicable project instructions, requirements and decisions, working revision, authority, and expected result. Use context pointers for supporting material. Supply only the relevant instructions:
+Start every agent with a fresh context window. Give each agent its task, applicable project instructions, requirements and decisions, working revision, authority, and expected result. Use context pointers for supporting material. Supply only the relevant instructions:
 
 - **Implementers:** assign code changes, validation, commits, ticket reviews and corrections. Supply [Wastelayer ticket completion](../code-review/references/wastelayer-ticket-completion.md), a distinct review archive and ticket finding namespace, and the required delivery actions. Request the committed revision, validation evidence, review reports, choices, and remaining concerns.
 - **Aligners:** supply the candidate revision, integration revision, concurrent work, remaining tickets, and the compatibility checks and integration authority below. Request necessary corrections and their evidence; repository edits belong to implementers.

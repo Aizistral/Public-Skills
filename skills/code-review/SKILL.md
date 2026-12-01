@@ -32,7 +32,7 @@ Resolve the authoritative project `AGENTS.md`/`CLAUDE.md` location, following an
 
 ## 4. Dispatch reviewers
 
-Read [reporting.md](references/reporting.md) and assign one task archive location and round number before dispatch. Use a dedicated subagent for each applicable axis. Follow the session's model selection instructions. Reviewers inspect code and produce findings; they do not correct the implementation. The primary agent owns dispatch and preparation of user decisions.
+Read [reporting.md](references/reporting.md) and assign one task archive location and round number before dispatch. Use a dedicated subagent for each applicable axis, started with a fresh context window. Follow the session's model selection instructions. Reviewers inspect code and produce findings; they do not correct the implementation. The primary agent owns dispatch and preparation of user decisions.
 
 When Spec applies, dispatch Spec and Complexity in parallel against the same stable implementation. Collect both reports before review-driven corrections. For implementation, resolve user decisions and complete the Spec/Complexity correction rounds under [completion.md](references/completion.md) before dispatching Standards; for standalone review, use the return path in step 5 when decisions or corrections remain. For Standards-only review, dispatch Standards directly.
 
