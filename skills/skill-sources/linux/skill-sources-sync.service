@@ -1,0 +1,17 @@
+[Unit]
+Description=Update skill sources and link their skills
+# The network may not be up yet when the user manager starts at boot,
+# so a failed run is retried once a minute for about ten minutes.
+StartLimitIntervalSec=900
+StartLimitBurst=10
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/sync-skill-sources
+# A fetch that hangs counts as a failed run.
+TimeoutStartSec=120
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target

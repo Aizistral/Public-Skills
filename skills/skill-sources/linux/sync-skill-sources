@@ -1,0 +1,120 @@
+#!/bin/sh
+# Updates every skill source on this machine and links its skills.
+# Runs from its own clone; see SKILL.md one folder up.
+set -u
+
+# This file is skills/skill-sources/linux/sync-skill-sources inside a source,
+# so the folder that holds every source is four levels up.
+sources_dir="$(cd "$(dirname "$(readlink -f "$0")")/../../../.." && pwd)" || exit 1
+# The folders that Codex and Claude Code read skills from, kept as this script's arguments.
+set -- "$HOME/.agents/skills" "$HOME/.claude/skills"
+# A machine may limit its skills to the names in this file; without it, every skill is linked.
+allow_file="$HOME/.agents/skills.allow"
+status=0
+
+fail() {
+    echo "$1" >&2
+    status=1
+}
+
+# One run at a time: a run started from the control machine may meet the one started at boot.
+exec 9<"$sources_dir" && flock 9 || exit 1
+mkdir -p "$@" || exit 1
+
+# has_allow is empty when the machine has no list. A list that cannot be read
+# leaves the links of existing skills as they are.
+has_allow=
+linking=1
+if [ -e "$allow_file" ] || [ -L "$allow_file" ]; then
+    # A link whose file is gone counts as unreadable, and so does anything but a regular file.
+    if [ -f "$allow_file" ] && content="$(cat -- "$allow_file")"; then
+        # UTF-8, one name per line, CR or LF ending a line; '#' starts a comment. A file written
+        # on Windows may start with a byte-order mark. Only ASCII whitespace is trimmed, as on Windows.
+        bom="$(printf '\357\273\277')"
+        allowed="$(printf '%s\n' "$content" | tr '\r' '\n' \
+            | LC_ALL=C sed -e "1s/^$bom//" -e 's/#.*//' -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//' -e '/^$/d')"
+        has_allow=1
+    else
+        fail "Could not read $allow_file, so no skill was linked or unlinked"
+        linking=
+    fi
+fi
+found=
+
+is_allowed() {
+    [ -z "$has_allow" ] || printf '%s\n' "$allowed" | grep -Fxq -- "$1"
+}
+
+# Whether the end of a link's chain is inside a source: a link the sync made, not one made by hand.
+links_into_sources() {
+    case "$(readlink -f -- "$1")" in
+        "$sources_dir"/*) return 0 ;;
+    esac
+    return 1
+}
+
+# Hidden folders count too, as they do on Windows.
+for source in "$sources_dir"/*/ "$sources_dir"/.[!.]*/ "$sources_dir"/..?*/; do
+    source="${source%/}"
+    # Only a folder that is itself the root of a clone; Git would otherwise act on a parent repository.
+    if [ "$(git -C "$source" rev-parse --show-toplevel 2>/dev/null)" != "$source" ]; then
+        # A folder with Git data of its own was meant to be a source: Git could not read it, or does not trust it.
+        [ ! -e "$source/.git" ] || fail "Git does not accept $source as a clone; run 'git status' there for the reason"
+        continue
+    fi
+
+    # Fast-forward only: local commits and edits are never discarded, ignored files included.
+    git -C "$source" fetch --quiet \
+        && git -C "$source" merge --quiet --ff-only --no-overwrite-ignore --no-autostash '@{upstream}' \
+        || fail "Could not update $source"
+
+    [ -n "$linking" ] || continue
+
+    for skill in "$source"/skills/*/ "$source"/skills/.[!.]*/ "$source"/skills/..?*/; do
+        skill="${skill%/}"
+        [ -f "$skill/SKILL.md" ] || continue
+        name="$(basename "$skill")"
+        found="$found
+$name"
+        is_allowed "$name" || continue
+
+        for link_dir in "$@"; do
+            link="$link_dir/$(basename "$skill")"
+
+            if [ -e "$link" ] && [ ! -L "$link" ]; then
+                fail "Skipped $link: a real folder is in the way"
+            # A machine with a list keeps links made by hand; without one, the sync replaces them as it always did.
+            elif [ -n "$has_allow" ] && [ -L "$link" ] && [ -e "$link" ] && ! links_into_sources "$link"; then
+                fail "Skipped $link: a link to somewhere outside the sources is in the way"
+            else
+                ln -sfn "$skill" "$link" || fail "Could not link $link"
+            fi
+        done
+    done
+done
+
+# A skill removed from its source leaves a dangling link behind.
+find "$@" -maxdepth 1 -xtype l -delete || status=1
+
+if [ -n "$has_allow" ]; then
+    # A skill this machine does not list, linked from one of its sources. Links made by hand elsewhere stay.
+    for link_dir in "$@"; do
+        for link in "$link_dir"/* "$link_dir"/.[!.]* "$link_dir"/..?*; do
+            [ -L "$link" ] && links_into_sources "$link" || continue
+            is_allowed "$(basename "$link")" || rm -f "$link" || fail "Could not remove $link"
+        done
+    done
+
+    # Names are read one per line, without expanding patterns in them.
+    old_ifs="$IFS"
+    IFS='
+'
+    set -f
+    for name in $allowed; do
+        printf '%s\n' "$found" | grep -Fxq -- "$name" || fail "Allowed skill $name not found in any source"
+    done
+    set +f
+    IFS="$old_ifs"
+fi
+
+exit $status

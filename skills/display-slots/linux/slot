@@ -1,0 +1,306 @@
+#!/bin/bash
+# Gives T3 Code threads display slots (private virtual desktops); see SKILL.md one folder up.
+set -u -o pipefail
+
+first_display=91   # slot 1 gets this display number, slot 2 the next one
+screen=1280x720x24
+idle_minutes=30    # an empty slot that was not in use for this long is closed
+check_minutes=5    # how often the timer looks for slots to close
+settle=0.5         # seconds between an action in a slot and the screenshot of its result
+# The core size limit of everything in a slot. Where the kernel pipes cores to a crash reporter, it does so whatever
+# the limit, except at exactly one byte: that marks a crash of the reporter itself, whose core is not piped. Ubuntu's
+# reporter, apport, announces each crash on the user's screen and keeps the crashed program alive for as long as
+# it takes in the program's memory.
+no_core=1
+installed=/usr/local/bin/slot   # where a machine's setup links this command
+
+# The machine's renderers: name -> command prefix that selects it. Its settings file adds the GPUs.
+default_renderer=cpu
+declare -A renderers=([cpu]="env LIBGL_ALWAYS_SOFTWARE=1")
+config="${XDG_CONFIG_HOME:-$HOME/.config}/display-slots.conf"
+[ ! -f "$config" ] || . "$config" || exit 1
+
+# One file per slot, named by its number and holding the thread it belongs to (nothing while the slot is being made); its age is the time
+# since the slot was last seen in use. Beside them, 'next' holds where the search for a free number starts: past every
+# number given out or passed over, so that no slot gets the number of one that closed, and an action that finds its slot
+# as the slot closes reaches no other slot. Kept where a reboot clears them, as it clears the slots.
+state="${XDG_RUNTIME_DIR:?is not set}/display-slots"
+me="${T3CODE_THREAD_ID:-}"
+# Screenshots, one folder per slot, deleted with the slot. On disk: the runtime folder is memory.
+# The same place for every caller, the timer included, whatever its environment says about caches.
+shots="$HOME/.cache/display-slots"
+
+die() {
+    echo "slot: $1" >&2
+    exit 1
+}
+
+# Everything of slot N runs in one systemd slice, so it can be listed, measured and stopped as a whole:
+# the X server, the window manager and one scope per 'slot run'.
+unit() { echo "display-slot-$1${2:+-$2}"; }
+number() { echo "$((first_display + $1 - 1))"; }
+# Fails when the folder cannot be listed, which is not the same as there being no slots.
+slots() {
+    local all
+    all="$(ls "$state")" || return 1
+    grep -x '[0-9]*' <<<"$all" | sort -n || true
+}
+programs() {
+    systemctl --user list-units --plain --no-legend --state=active,deactivating "$(unit "$1" 'run-*').scope" \
+        | awk '{print $1}'
+}
+desktop_up() {
+    systemctl --user --quiet is-active "$(unit "$1" x).service" \
+        && systemctl --user --quiet is-active "$(unit "$1" wm).service"
+}
+
+# Called under the lock. Fails when a slot's record cannot be read, as the thread may be the one
+# named in it.
+slot_of() {
+    local n numbers holder
+    numbers="$(slots)" || return 1
+    for n in $numbers; do
+        holder="$(cat "$state/$n")" || return 1
+        [ "$holder" != "$1" ] || { echo "$n"; return; }
+    done
+}
+
+# Fails, keeping the slot, when something in it could not be stopped.
+close() {
+    # Programs first: they exit cleanly on a stop request and crash when their display goes away.
+    # Stopping by pattern, and stopping a slice, succeed when there is nothing left to stop.
+    systemctl --user stop "$(unit "$1" 'run-*').scope" && systemctl --user stop "$(unit "$1").slice" \
+        && rm -f "$state/$1" || return 1
+    # The slot is closed by now, whatever becomes of its screenshots.
+    rm -rf "${shots:?}/$1" || echo "slot: the screenshots in $shots/$1 could not be deleted" >&2
+}
+
+# Closes empty slots that lost their desktop or were not in use for a while. A slot is never
+# closed here while a program runs in it, or while that cannot be told. Fails when a slot that
+# should be closed could not be.
+tidy() {
+    local n numbers scopes failed=0
+    numbers="$(slots)" || return 1
+    for n in $numbers; do
+        scopes="$(programs "$n")" || continue
+        [ -z "$scopes" ] || { touch "$state/$n"; continue; }
+        if ! desktop_up "$n" || [ -n "$(find "$state/$n" -mmin "+$idle_minutes")" ]; then
+            close "$n" || failed=1
+        fi
+    done
+    return "$failed"
+}
+
+# Slots are made, given programs and closed one command at a time. A release waits for the programs
+# it found to exit without the lock, so that one slow program holds up no other thread; only a program
+# the thread started in the slot meanwhile is stopped under it. Called while the lock is held, it
+# opens the file anew and so waits for any child that was given the old descriptor to let go of it.
+lock() {
+    mkdir -p "$state" && exec 9>"$state/lock" && flock 9 || die "could not lock $state"
+}
+
+# Makes a slot for this thread on the first free number from 'next' on and leaves that number in $n.
+open() {
+    n=1
+    [ ! -e "$state/next" ] || n="$(cat "$state/next")" || die "could not read $state/next"
+    [[ "$n" =~ ^[1-9][0-9]*$ ]] || die "$state/next does not hold a slot number"
+    # A display number may also be taken by something that is not a slot. A number is passed over
+    # too when screenshots left under it, by a slot that a reboot closed, cannot be deleted.
+    while [ -e "$state/$n" ] || [ -e "/tmp/.X11-unix/X$(number "$n")" ] || [ -e "/tmp/.X$(number "$n")-lock" ] \
+        || { [ -e "$shots/$n" ] && ! rm -rf "${shots:?}/$n" 2>/dev/null; }; do
+        n=$((n + 1))
+    done
+    # Replaced whole, so that a write cut short leaves the number it held.
+    echo "$((n + 1))" >"$state/next.new" && mv "$state/next.new" "$state/next" || die "could not write $state/next"
+
+    # The file comes first, so that a start cut short leaves a slot for tidy to close. It names
+    # the thread only once the desktop is ready, so that such a slot is never taken for a usable one.
+    : >"$state/$n" || die "could not write $state/$n"
+    # The server is asked whether it is up, not looked for as a socket file: under WSL it has none,
+    # because the folder of those files cannot be written to there.
+    systemd-run --user --quiet --collect --slice="$(unit "$n")" --unit="$(unit "$n" x)" --property="LimitCORE=$no_core" \
+        Xvfb ":$(number "$n")" -screen 0 "$screen" +extension GLX +render -noreset \
+        && timeout 10 sh -c "until xprop -display :$(number "$n") -root >/dev/null 2>&1; do sleep 0.1; done" \
+        && systemd-run --user --quiet --collect --slice="$(unit "$n")" --unit="$(unit "$n" wm)" --property="LimitCORE=$no_core" \
+            --setenv=DISPLAY=":$(number "$n")" openbox --sm-disable \
+        && timeout 10 sh -c "until xprop -display :$(number "$n") -root _NET_SUPPORTING_WM_CHECK 2>/dev/null \
+            | grep -q 'window id'; do sleep 0.1; done" \
+        && echo "$me" >"$state/$n" \
+        || { close "$n"; die "the desktop of slot $n did not start"; }
+}
+
+run() {
+    local n renderer="$default_renderer" log="" usage="usage: slot run [--renderer <name>] [--detach <log file>] -- <command>"
+    while [ "${1:-}" = --renderer ] || [ "${1:-}" = --detach ]; do
+        [ -n "${2:-}" ] || die "$usage"
+        case "$1" in --renderer) renderer="$2" ;; --detach) log="$2" ;; esac
+        shift 2
+    done
+    [ "${1:-}" = -- ] && [ $# -gt 1 ] || die "$usage"
+    shift
+    [ -n "$renderer" ] && [ -n "${renderers[$renderer]:-}" ] || die "unknown renderer '$renderer'; this machine has: ${!renderers[*]}"
+    [ -n "$me" ] || die "T3CODE_THREAD_ID is not set: slots belong to T3 Code threads"
+    # Opened before the lock is taken: a file that is slow to open, or a pipe nobody reads, would
+    # otherwise hold up every thread.
+    [ -z "$log" ] || exec 8>"$log" || die "could not open $log for the program's output"
+
+    lock
+    # One timer runs 'slot tidy' for all slots. It is started here and left running until a reboot:
+    # systemd refuses to make it again while the service of a stopped one is still loaded, which
+    # is the case whenever 'slot tidy' itself closes the last slot. It runs the installed command,
+    # not this copy, which may be a trial copy that is deleted while the timer goes on.
+    systemctl --user --quiet is-active display-slots-tidy.timer \
+        || systemd-run --user --quiet --collect --unit=display-slots-tidy \
+            --on-calendar="*:0/$check_minutes" "$installed" tidy \
+        || die "could not start the timer that closes idle slots"
+    tidy
+    n="$(slot_of "$me")" || die "could not tell whether this thread has a slot"
+    if [ -z "$n" ]; then
+        open
+    elif ! desktop_up "$n"; then
+        die "the desktop of slot $n is down, and it was not renewed because programs may still run in it; run 'slot release' first"
+    fi
+    touch "$state/$n"
+
+    # The lock is kept until the program's scope exists, so that the slot cannot be closed or given
+    # away in between: the first thing run inside the scope is what lets go of it (9>&-).
+    # The program must not find the user's desktop: a Wayland client connects to the session's
+    # socket by default, so it is given a name that does not exist and falls back to X. The same
+    # keeps it from the sound servers: the user hears whatever plays through them.
+    # shellcheck disable=SC2086,SC2016 # the renderer prefix is a command with arguments
+    set -- systemd-run --user --quiet --scope --collect --expand-environment=no --slice="$(unit "$n")" \
+        --unit="$(unit "$n" "run-$$")" --description="${*//$'\n'/ }" -- \
+        sh -c 'exec 9>&- && exec "$@"' slot \
+        prlimit --core="$no_core" -- \
+        env -u WAYLAND_SOCKET WAYLAND_DISPLAY=none-in-a-display-slot DISPLAY=":$(number "$n")" \
+        PULSE_SERVER=unix:/none-in-a-display-slot PIPEWIRE_REMOTE=none-in-a-display-slot \
+        ${renderers[$renderer]} "$@"
+    [ -n "$log" ] || exec "$@"
+
+    # Detached, the program gets a session of its own before this command returns: whatever
+    # stops the caller's session or process group once it is done, as a tool may, cannot reach it.
+    setsid -f "$@" >&8 2>&8 8>&- </dev/null || die "could not start the program with its output in $log"
+    # The command returns only once the program is in its scope, and so in a session of its own, or
+    # its start failed: setsid itself returns as soon as it has forked.
+    lock
+    echo "Slot $n; the program's output, start errors included, goes to $log, and 'slot status' shows whether it runs."
+}
+
+release() {
+    local n scopes held left holder="${1:-$me}"
+    [ -n "$holder" ] || die "T3CODE_THREAD_ID is not set; name the thread whose slot to close"
+
+    lock
+    n="$(slot_of "$holder")" || die "could not tell whether thread $holder has a slot"
+    [ -n "$n" ] || die "thread $holder has no slot"
+    scopes="$(programs "$n")" || die "could not list the programs of slot $n"
+    # Programs can take a minute to exit, as a game saving its world, so they are waited for without
+    # the lock.
+    exec 9>&-
+    if [ -n "$scopes" ]; then
+        # shellcheck disable=SC2086 # one unit name per word
+        systemctl --user stop $scopes 2>/dev/null
+        # Named, a unit that already exited fails to stop, so what counts is that none is left.
+        # shellcheck disable=SC2086
+        left="$(systemctl --user list-units --plain --no-legend --state=active,deactivating $scopes)" && [ -z "$left" ] \
+            || die "not every program in slot $n stopped, or that could not be told; try again"
+    fi
+    lock
+    # The thread may have started another program in the slot meanwhile, which is stopped now. The
+    # slot may also have been closed by another release; its number is not given out again.
+    held="$(slot_of "$holder")" || die "could not tell whether slot $n is still this thread's, so it may be kept; try again"
+    [ "$held" != "$n" ] || close "$n" || die "could not stop everything in slot $n, so it is kept; try again"
+    echo "Slot $n is closed."
+}
+
+shoot() {
+    local slot="$1" file
+    # A name of its own, so that screenshots taken at the same moment do not replace each other.
+    mkdir -p "$shots/$slot" && file="$(mktemp --suffix=.png "$shots/$slot/$(date +%H%M%S).XXX")" \
+        || die "could not make a file for a screenshot of slot $slot"
+    # The shell writes the file: import would read more than a path into some names.
+    import -display ":$(number "$slot")" -window root png:- >"$file" \
+        || { rm -f "$file"; die "could not take a screenshot of slot $slot"; }
+    printf '%s\n' "$file"
+}
+
+# Holds the lock only to find the slot: held for as long as an action takes, it would make threads
+# wait on each other's actions. A slot that closes meanwhile gives its number to no other slot, so
+# the action reaches none; with no server left on the display, it fails.
+drive() {
+    local n action="$1" button
+    shift
+    [ -n "$me" ] || die "T3CODE_THREAD_ID is not set: slots belong to T3 Code threads"
+    lock
+    n="$(slot_of "$me")" || die "could not tell whether this thread has a slot"
+    exec 9>&-
+    [ -n "$n" ] || die "this thread has no slot: start the program with 'slot run' first"
+    export DISPLAY=":$(number "$n")"
+
+    case "$action" in
+        shot)
+            [ $# -eq 0 ] || die "usage: slot shot"
+            shoot "$n"
+            return
+            ;;
+        click)
+            case "${3:-left}" in left) button=1 ;; middle) button=2 ;; right) button=3 ;; *) button="" ;; esac
+            [[ "${1:-}" =~ ^[0-9]+$ && "${2:-}" =~ ^[0-9]+$ ]] && [ -n "$button" ] && [ $# -le 3 ] \
+                || die "usage: slot click <x> <y> [left|middle|right]"
+            # The button is held: a program that reads the mouse once per frame misses a shorter
+            # click when it draws slowly.
+            xdotool mousemove "$1" "$2" sleep 0.2 mousedown "$button" sleep 0.3 mouseup "$button" || exit 1
+            ;;
+        xdotool)
+            xdotool "$@" || exit 1
+            ;;
+    esac
+    sleep "$settle"
+    shoot "$n"
+}
+
+status() {
+    local n numbers scope scopes bytes holder desktop
+    lock
+    tidy
+
+    if ! numbers="$(slots)"; then
+        echo "The slots in $state could not be listed."
+    elif [ -z "$numbers" ]; then
+        echo "No slots exist."
+    fi
+    for n in $numbers; do
+        bytes="$(systemctl --user show -P MemoryCurrent "$(unit "$n").slice")"
+        [[ "$bytes" =~ ^[0-9]+$ ]] && bytes="$((bytes / 1048576)) MB" || bytes="an unknown amount"
+        holder="$(cat "$state/$n")"
+        if [ -z "$holder" ]; then
+            holder="none (its start was cut short)"
+        elif [ "$holder" = "$me" ]; then
+            holder="$holder (this thread)"
+        fi
+        desktop=""
+        desktop_up "$n" || desktop=", DESKTOP IS DOWN"
+        echo "Slot $n, display :$(number "$n"), thread $holder, using $bytes of memory$desktop"
+        scopes="$(programs "$n")" || echo "  its programs could not be listed"
+        for scope in $scopes; do
+            echo "  running: $(systemctl --user show -P Description "$scope")"
+        done
+    done
+
+    echo "Memory available: $(awk '/MemAvailable/ {print int($2 / 1024)}' /proc/meminfo) MB"
+    ! command -v nvidia-smi >/dev/null \
+        || nvidia-smi --query-gpu=name,memory.free,memory.total --format=csv,noheader \
+        | sed -E 's/^(.*), (.*), (.*)$/Video memory free on \1: \2 of \3/' \
+        || echo "Video memory free: unknown, nvidia-smi failed"
+    echo "Load average: $(cut -d' ' -f1 /proc/loadavg) over the last minute, on $(nproc) processors"
+    echo "Renderers: ${!renderers[*]} (default: $default_renderer)"
+}
+
+case "${1:-}" in
+    run) shift; run "$@" ;;
+    release) release "${2:-}" ;;
+    status) status ;;
+    tidy) lock; tidy ;;   # what the timer runs
+    shot | click | xdotool) drive "$@" ;;
+    *) die "usage: slot run [--renderer <name>] [--detach <log file>] -- <command> | shot | click <x> <y> [left|middle|right] | xdotool <arguments> | release [<thread>] | status" ;;
+esac

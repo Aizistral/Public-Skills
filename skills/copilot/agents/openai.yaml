@@ -1,0 +1,4 @@
+interface:
+  display_name: "Copilot"
+policy:
+  allow_implicit_invocation: false

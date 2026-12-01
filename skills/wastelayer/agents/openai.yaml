@@ -1,0 +1,5 @@
+interface:
+  display_name: "Wastelayer"
+  short_description: "Implement a specified unit through authorized delivery."
+policy:
+  allow_implicit_invocation: false

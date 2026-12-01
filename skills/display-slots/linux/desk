@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+# Drives the physical display of a GNOME session on Wayland: screenshots, pointer and keyboard.
+#
+# Every command opens a remote desktop session of Mutter, GNOME's compositor, through its own D-Bus
+# API, which asks for no consent: the same API gnome-remote-desktop uses. The session records the
+# primary monitor into a PipeWire stream, which serves both the screenshot and the coordinates of
+# absolute pointer motion, and ends when the command does. While it lasts, GNOME shows its
+# screen sharing indicator in the top bar.
+
+import ctypes
+import os
+import subprocess
+import sys
+import time
+
+import gi
+
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib  # noqa: E402
+
+RD = "org.gnome.Mutter.RemoteDesktop"
+SC = "org.gnome.Mutter.ScreenCast"
+SETTLE = 0.5  # seconds between an action and the screenshot of its result
+BUTTONS = {"left": 0x110, "right": 0x111, "middle": 0x112}  # evdev BTN_* codes
+USAGE = """usage: desk shot
+       desk click <x> <y> [left|middle|right] [double]
+       desk move <x> <y>
+       desk drag <x1> <y1> <x2> <y2>
+       desk scroll up|down|left|right [<notches>] [<x> <y>]
+       desk key <combination>...      (as ctrl+l, shift+Tab, Return, super)
+       desk type <text>               (characters of the active keyboard layout only)
+       desk paste <text> [<combination>]   (any text, through the clipboard; ctrl+v by default)
+Coordinates are pixels of the screenshot. Every action but shot prints the path of a screenshot
+taken half a second after it."""
+
+xkb = ctypes.CDLL("libxkbcommon.so.0")
+xkb.xkb_keysym_from_name.restype = ctypes.c_uint32
+xkb.xkb_keysym_from_name.argtypes = [ctypes.c_char_p, ctypes.c_int]
+xkb.xkb_utf32_to_keysym.restype = ctypes.c_uint32
+xkb.xkb_utf32_to_keysym.argtypes = [ctypes.c_uint32]
+ALIASES = {"ctrl": "Control_L", "control": "Control_L", "shift": "Shift_L", "alt": "Alt_L",
+           "super": "Super_L", "win": "Super_L", "meta": "Super_L", "enter": "Return",
+           "esc": "Escape", "del": "Delete", "backspace": "BackSpace", "pgup": "Prior",
+           "pgdn": "Next", "space": "space", "tab": "Tab"}
+
+
+def die(message):
+    print(f"desk: {message}", file=sys.stderr)
+    sys.exit(1)
+
+
+def keysym(name):
+    name = ALIASES.get(name.lower(), name)
+    sym = xkb.xkb_keysym_from_name(name.encode(), 0) or xkb.xkb_keysym_from_name(name.encode(), 1)
+    if not sym:
+        die(f"unknown key '{name}'; keys are X keysym names, as Return, Escape, F5, a, Left")
+    return sym
+
+
+class Session:
+    def __init__(self):
+        if not os.environ.get("DBUS_SESSION_BUS_ADDRESS"):
+            os.environ["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path=/run/user/{os.getuid()}/bus"
+        self.bus = Gio.bus_get_sync(Gio.BusType.SESSION)
+        try:
+            (self.rd,) = self.call(RD, "/org/gnome/Mutter/RemoteDesktop", RD, "CreateSession")
+        except GLib.Error as e:
+            if "inhibited" in e.message:
+                die("GNOME refuses while the screen is blanked or locked: wake it with org.gnome.ScreenSaver.SetActive false")
+            die(f"no GNOME session to drive: {e.message}")
+        (sid,) = self.call(RD, self.rd, "org.freedesktop.DBus.Properties", "Get",
+                           (RD + ".Session", "SessionId"), "(ss)")
+        (sc,) = self.call(SC, "/org/gnome/Mutter/ScreenCast", SC, "CreateSession",
+                          ({"remote-desktop-session-id": GLib.Variant("s", sid)},), "(a{sv})")
+        # The empty connector is the primary monitor; cursor mode 1 draws the pointer into the frames.
+        (self.stream,) = self.call(SC, sc, SC + ".Session", "RecordMonitor",
+                                   ("", {"cursor-mode": GLib.Variant("u", 1)}), "(sa{sv})")
+        node = []
+        loop = GLib.MainLoop()
+
+        def added(_conn, _sender, _path, _iface, _name, params):
+            node.append(params.unpack()[0])
+            loop.quit()
+
+        self.bus.signal_subscribe(None, SC + ".Stream", "PipeWireStreamAdded", self.stream, None, 0, added)
+        self.call(RD, self.rd, RD + ".Session", "Start")
+        GLib.timeout_add(5000, loop.quit)
+        loop.run()
+        if not node:
+            self.stop()
+            die("GNOME did not start the screen cast")
+        self.node = node[0]
+
+    def call(self, dest, path, iface, method, args=None, signature=None):
+        params = GLib.Variant(signature, args) if signature else None
+        return self.bus.call_sync(dest, path, iface, method, params, None, 0, -1, None).unpack()
+
+    def input(self, method, args, signature):
+        self.call(RD, self.rd, RD + ".Session", method, args, signature)
+
+    def stop(self):
+        try:
+            self.call(RD, self.rd, RD + ".Session", "Stop")
+        except GLib.Error:
+            pass
+
+    def move(self, x, y):
+        self.input("NotifyPointerMotionAbsolute", (self.stream, float(x), float(y)), "(sdd)")
+
+    def button(self, name, pressed):
+        self.input("NotifyPointerButton", (BUTTONS[name], pressed), "(ib)")
+
+    def key(self, sym, pressed):
+        self.input("NotifyKeyboardKeysym", (sym, pressed), "(ub)")
+
+    def combination(self, text):
+        syms = [keysym(part) for part in text.split("+")]
+        for sym in syms:
+            self.key(sym, True)
+            time.sleep(0.02)
+        for sym in reversed(syms):
+            self.key(sym, False)
+
+    def paste(self, text, combination):
+        # The session owns the clipboard while it lasts and serves the text to whoever pastes.
+        data = text.encode()
+        mime_types = ["text/plain;charset=utf-8", "text/plain", "UTF8_STRING", "STRING", "TEXT"]
+
+        def transfer(_conn, _sender, _path, _iface, _name, params):
+            _mime, serial = params.unpack()
+            try:
+                result, fds = self.bus.call_with_unix_fd_list_sync(
+                    RD, self.rd, RD + ".Session", "SelectionWrite", GLib.Variant("(u)", (serial,)),
+                    None, 0, -1, None, None)
+                fd = fds.get(result.unpack()[0])
+                with os.fdopen(fd, "wb") as pipe:
+                    pipe.write(data)
+                self.input("SelectionWriteDone", (serial, True), "(ub)")
+            except (GLib.Error, OSError):
+                self.input("SelectionWriteDone", (serial, False), "(ub)")
+
+        self.bus.signal_subscribe(None, RD + ".Session", "SelectionTransfer", self.rd, None, 0, transfer)
+        self.input("EnableClipboard", ({},), "(a{sv})")
+        self.input("SetSelection", ({"mime-types": GLib.Variant("as", mime_types)},), "(a{sv})")
+        self.combination(combination)
+        # Serve the transfers the paste asks for.
+        context = GLib.MainContext.default()
+        end = time.time() + 1.5
+        while time.time() < end:
+            context.iteration(False)
+            time.sleep(0.01)
+
+    def shot(self):
+        folder = os.path.join(os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}"), "desk-shots")
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        # Screenshots live in memory: keep those of the last hour.
+        for old in os.listdir(folder):
+            path = os.path.join(folder, old)
+            if os.path.getmtime(path) < time.time() - 3600:
+                os.remove(path)
+        file = os.path.join(folder, time.strftime("%H%M%S-") + f"{time.time_ns() % 10**9:09d}.png")
+        result = subprocess.run(
+            ["gst-launch-1.0", "-q", "pipewiresrc", f"path={self.node}", "num-buffers=1", "!",
+             "videoconvert", "!", "pngenc", "!", "filesink", f"location={file}"],
+            capture_output=True, text=True, timeout=15)
+        if result.returncode != 0 or not os.path.getsize(file):
+            die(f"could not take a screenshot: {result.stderr.strip()}")
+        print(file)
+
+
+def number(text):
+    try:
+        return float(text)
+    except ValueError:
+        die(f"'{text}' is not a number\n{USAGE}")
+
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help", "help"):
+        print(USAGE)
+        return
+    command, args = argv[0], argv[1:]
+    if command not in ("shot", "click", "move", "drag", "scroll", "key", "type", "paste"):
+        die(USAGE)
+    session = Session()
+    try:
+        if command == "click":
+            options = args[2:]
+            if len(args) < 2 or any(o not in BUTTONS and o != "double" for o in options):
+                die(USAGE)
+            button = next((o for o in options if o in BUTTONS), "left")
+            double = "double" in options
+            session.move(number(args[0]), number(args[1]))
+            time.sleep(0.1)
+            # Held long enough for a program that draws slowly to notice, yet short enough for the
+            # two clicks of a double click to count as one.
+            hold = 0.05 if double else 0.1
+            for _ in range(2 if double else 1):
+                session.button(button, True)
+                time.sleep(hold)
+                session.button(button, False)
+                time.sleep(hold)
+        elif command == "move":
+            if len(args) != 2:
+                die(USAGE)
+            session.move(number(args[0]), number(args[1]))
+        elif command == "drag":
+            if len(args) != 4:
+                die(USAGE)
+            x1, y1, x2, y2 = map(number, args)
+            session.move(x1, y1)
+            time.sleep(0.1)
+            session.button("left", True)
+            for step in range(1, 21):
+                session.move(x1 + (x2 - x1) * step / 20, y1 + (y2 - y1) * step / 20)
+                time.sleep(0.02)
+            time.sleep(0.1)
+            session.button("left", False)
+        elif command == "scroll":
+            axes = {"up": (0, -1), "down": (0, 1), "left": (1, -1), "right": (1, 1)}
+            if not args or args[0] not in axes:
+                die(USAGE)
+            axis, sign = axes[args[0]]
+            notches = int(number(args[1])) if len(args) > 1 else 1
+            if len(args) >= 4:
+                session.move(number(args[2]), number(args[3]))
+                time.sleep(0.1)
+            session.input("NotifyPointerAxisDiscrete", (axis, sign * notches), "(ui)")
+        elif command == "key":
+            if not args:
+                die(USAGE)
+            for combination in args:
+                session.combination(combination)
+                time.sleep(0.05)
+        elif command == "paste":
+            if len(args) not in (1, 2):
+                die("paste takes the text and, optionally, the combination that pastes; quote the text")
+            session.paste(args[0], args[1] if len(args) > 1 else "ctrl+v")
+        elif command == "type":
+            if len(args) != 1:
+                die("type takes one argument; quote the text")
+            for char in args[0]:
+                if char == "\n":
+                    sym = keysym("Return")
+                elif char == "\t":
+                    sym = keysym("Tab")
+                else:
+                    sym = xkb.xkb_utf32_to_keysym(ord(char))
+                session.key(sym, True)
+                session.key(sym, False)
+                time.sleep(0.01)
+        if command != "shot":
+            time.sleep(SETTLE)
+        session.shot()
+    finally:
+        session.stop()
+
+
+main(sys.argv[1:])

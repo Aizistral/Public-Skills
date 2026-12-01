@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# T3 Code setup script for new worktrees: copies the Git-ignored AGENTS.md and
+# CLAUDE.md files of the project's main checkout to the same paths in the worktree.
+set -euo pipefail
+
+root=${T3CODE_PROJECT_ROOT:?T3CODE_PROJECT_ROOT is not set}
+tree=${T3CODE_WORKTREE_PATH:?T3CODE_WORKTREE_PATH is not set}
+
+git -C "$root" ls-files -z --others --ignored --exclude-standard -- \
+    ':(glob)**/AGENTS.md' ':(glob)**/CLAUDE.md' |
+while IFS= read -r -d '' file; do
+    source=$root/$file
+    [ -f "$source" ] || continue
+
+    # The branch decides which folders exist, and a linked folder leads somewhere else.
+    parent=$tree
+    rest=$file
+    linked=
+    while [[ $rest == */* ]]; do
+        parent+=/${rest%%/*}
+        rest=${rest#*/}
+        if [ -L "$parent" ]; then linked=1; fi
+    done
+    if [ -n "$linked" ] || [ ! -d "$parent" ]; then continue; fi
+
+    # What the branch already has there wins. The whole file is staged first, and
+    # the link fails when anything at all has taken the name in the meantime.
+    target=$parent/$rest
+    if [ -e "$target" ] || [ -L "$target" ]; then continue; fi
+    staged=$(mktemp -- "$parent/.worktree-setup.XXXXXX")
+    if ! cp -- "$source" "$staged"; then
+        rm -f -- "$staged"
+        if [ -f "$source" ]; then exit 1; fi
+        continue
+    fi
+    if ln -T -- "$staged" "$target" 2>/dev/null; then
+        echo "Copied $file"
+    elif [ ! -e "$target" ] && [ ! -L "$target" ]; then
+        rm -f -- "$staged"
+        echo "Could not create $target" >&2
+        exit 1
+    fi
+    rm -f -- "$staged"
+done

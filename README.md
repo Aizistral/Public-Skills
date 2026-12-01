@@ -1,0 +1,33 @@
+# Public Skills
+
+Agent skills for Claude Code and Codex: an engineering workflow from idea to reviewed code, and tooling for running agents on your own machines.
+
+## Installing
+
+A skill is a folder under `skills/` that holds a `SKILL.md`. It is installed once its folder is in `~/.agents/skills` (read by Codex) and `~/.claude/skills` (read by Claude Code), as a copy or as a link. Two ways to get there:
+
+- **Copy** the folders you want into both places. Nothing else is needed; updating means copying again.
+- **Sync, recommended:** clone this repository into a folder named `Skill-Sources` and let the `skill-sources` skill link every skill and keep the clone up to date. Its [setup guide](skills/skill-sources/SETUP.md) covers Linux and Windows.
+
+Some skills bring scripts beside their `SKILL.md` and expect them to stay in the skill's folder. Skills refer to each other by name, so install the ones a skill names along with it.
+
+## What is here
+
+| Skills | What they are |
+| --- | --- |
+| `ask-matt`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `grill-with-docs`, `grilling`, `improve-codebase-architecture`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wayfinder`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-10-05 |
+| `code-review`, `handoff`, `implement`, `prototype`, `setup-matt-pocock-skills`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository; `wastelayer` began as its `implement-spec` |
+| `copilot`, `note-taker`, `skeleton` | Written here: ways of working on code with an agent |
+| `skill-sources`, `display-slots`, `windows-desktop`, `minecraft-testing` | Written here: running agents on a machine, with its screen and its games |
+| `t3-code-source`, `t3-attachment-recovery`, `t3-release-review` | Written here: for [T3 Code](https://github.com/pingdotgg/t3code) |
+
+The forks came from the private repositories they were developed in, without their history.
+
+## Maintaining
+
+- **A skill here names nothing private:** no machine, account or internal project of its author, and no skill that is not in this repository. What a project or a machine adds belongs in that project's guide or that machine's instructions.
+- **Refresh the copies deliberately:** compare the upstream changes before copying them over. A fork is never overwritten by a refresh.
+
+## Licence
+
+[MIT](LICENSE). The copies and forks are the work of Matt Pocock, used under the same licence. Further credit is in a `CREDITS.md` beside the skill it concerns.
