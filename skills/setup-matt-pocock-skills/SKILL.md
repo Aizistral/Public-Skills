@@ -73,7 +73,7 @@ On GitHub or GitLab, create each label of the table that the tracker lacks (`gh 
 
 When the project has a glossary or decision records and the guide has no line for them, add the lines given under "Tell the project guide" in the `domain-modeling` skill. Resolve every link from the guide's location.
 
-**Standards.** Write the project `CODING_STANDARDS.md` settled in step 1. The guide gets no instruction to review code changes: that instruction belongs to each user's global instructions, as the `code-review` skill's `SETUP.md` describes, and global instructions are outside this setup's scope.
+**Standards.** Write the project `CODING_STANDARDS.md` settled in step 1.
 
 ### 4. Move an older layout
 
@@ -81,7 +81,7 @@ A project set up earlier has `docs/agents/issue-tracker.md`, `docs/agents/triage
 
 - Write `docs/issue-tracker.md` from the facts in the old files: where issues live, the pull request sentence, the label mapping, and anything the project added to them. The commands in the old tracker file are dropped.
 - Delete the three old files, and `docs/agents/` when nothing else is in it.
-- Replace the tracker, label and domain parts of the `## Agent skills` section with the guide lines of step 3. Leave its completion paragraph in place and tell the user it can go once their global instructions carry the line from the `code-review` skill's `SETUP.md`: removing it is the project's decision.
+- Replace the Issue tracker, Triage labels and Domain docs parts of the `## Agent skills` section with the guide lines of step 3. Anything else the project keeps in that section stays as it is.
 
 If the user declines, leave the older layout as it is: the `issue-tracker` skill reads it.
 
