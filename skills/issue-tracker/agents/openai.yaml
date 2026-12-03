@@ -1,0 +1,5 @@
+interface:
+  display_name: "Issue Tracker"
+  short_description: "Operate a project's issue tracker"
+policy:
+  allow_implicit_invocation: true

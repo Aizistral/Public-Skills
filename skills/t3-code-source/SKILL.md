@@ -24,6 +24,8 @@ gh api "repos/pingdotgg/t3code/contents/<path>?ref=v0.1.11" -H "Accept: applicat
 gh api "search/code?q=<term>+repo:pingdotgg/t3code" -q '.items[].path'
 ```
 
+When `gh` is missing or not signed in, tell the user, and point them to [SETUP.md](SETUP.md).
+
 Code search covers the default branch only: use it to find paths, then read those paths at the tag. For a question that spans many files, clone the tag into a temporary folder and search it locally.
 
 A string the user saw on screen is the fastest way in: search for it, then follow the code around it.

@@ -1,6 +1,6 @@
 ---
 name: display-slots
-description: Private virtual desktops for GUI work on a Linux agent host, so that threads collide neither with each other nor with the user's screen. Use before starting any program that opens a window on such a machine, to see and operate that program, and when told to work on the machine's physical display.
+description: Private virtual desktops for GUI work in a T3 Code thread on a Linux agent host, so that threads collide neither with each other nor with the user's screen. Use before starting any program that opens a window on such a machine, to see and operate that program, and when told to work on the machine's physical display.
 ---
 
 # Display slots

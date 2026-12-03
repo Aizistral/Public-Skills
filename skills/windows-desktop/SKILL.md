@@ -7,7 +7,7 @@ description: Drive the Windows desktop of the machine the agent runs on through 
 
 The machine has one real screen, shared by every thread on it and by whoever sits at it. Its global instructions say when the screen is yours; work in the shell for everything that needs no window.
 
-The tools belong to the MCP server `windows-mcp`. They finish loading after the session starts: when they are not listed yet, search for them by the server's name.
+The tools belong to the MCP server `windows-mcp`. They finish loading after the session starts: when they are not listed yet, search for them by the server's name. When the search finds none, the server is not set up on this machine: tell the user, and point them to [SETUP.md](SETUP.md).
 
 ## Seeing
 
