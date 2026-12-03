@@ -22,7 +22,7 @@ The instruction that every code change goes through the completion workflow is o
 
 ## The setup skill writes, then reports
 
-`setup-agent-docs` settles what the repository and the user's standing preferences settle, asks only what they leave open, and reports what it wrote. Showing drafts for confirmation was dropped: the answers were the same in nearly every project, so the questions were the cost.
+`setup-agent-docs` settles what the repository and the user's standing preferences settle, asks only what they leave open, and reports what it wrote. That includes the guide itself: a project without one gets an `AGENTS.md` stating its structure, build commands and conventions, taken from the repository. Showing drafts for confirmation was dropped: the answers were the same in nearly every project, so the questions were the cost.
 
 The skill was `setup-matt-pocock-skills` upstream. That name suggests it serves only those skills, while what it sets up is a project's agent documents. The copies of other skills that tell the user to run it were changed to the new name.
 

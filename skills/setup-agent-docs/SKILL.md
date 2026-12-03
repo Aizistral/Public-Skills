@@ -1,6 +1,6 @@
 ---
 name: setup-agent-docs
-description: "Set up a project's agent documents: its guide lines, tracker document, labels and coding standards, following the project's documentation policy when it has one."
+description: "Set up a project's agent documents: its guide, tracker document, labels and coding standards, following the project's documentation policy when it has one."
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ Every path is relative to the project guide, wherever that guide is kept.
 
 | Document | Path | Written by |
 | --- | --- | --- |
-| Project guide | `AGENTS.md` or `CLAUDE.md` | This skill adds lines to it |
+| Project guide | `AGENTS.md` or `CLAUDE.md` | This skill: written when the project has none, otherwise only added to |
 | Tracker document | `docs/ISSUE_TRACKER.md` | This skill |
 | Coding standards | `docs/CODING_STANDARDS.md` | This skill |
 | Glossary | `docs/GLOSSARY.md` | The `domain-modeling` skill, when the first term is resolved |
@@ -53,12 +53,13 @@ Read whatever exists; don't assume:
 - The labels the tracker already has (`gh label list` / `glab label list`).
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.)
 - The project's coding conventions and any standards documents, such as `CONTRIBUTING.md`.
+- When the project has no guide, the facts a guide states: what the project is, where its sources, resources and generated output are, what it exports, how it is built, tested and run, and the conventions its commits and merge requests follow. Take them from the build files, the directory layout, the CI configuration and the Git history.
 - The user's standing preferences for project setup: look in their global instructions, and in a skill those instructions name for the purpose. A preference found there answers its question.
 - **Agent documents outside the target layout:** every Markdown document written for agents or by them that the target has another place for, another form for, or no place for at all. Instruction files, tracker and label notes, decision files, glossaries, reports and plans are the usual kinds. Search the whole repository, and the external guide's folder when there is one.
 
 ### 2. Settle
 
-**The guide.** The policy names it when there is one. Otherwise: an external guide the checkout points to; else `CLAUDE.md` if it exists; else `AGENTS.md` if it exists; else ask the user which to create. Keep an established guide's filename and the user's edits around the lines you add.
+**The guide.** The policy names it when there is one. Otherwise: an external guide the checkout points to; else `CLAUDE.md` if it exists; else `AGENTS.md` if it exists; else create `AGENTS.md`. Keep an established guide's filename and the user's edits around the lines you add.
 
 **The tracker.** A remote on GitHub means GitHub Issues; a remote on GitLab (`gitlab.com` or a self-hosted host) means GitLab Issues; `.scratch/` with no such remote means local markdown. Ask only when none of these holds or two of them conflict, offering:
 
@@ -76,6 +77,10 @@ A GitHub or GitLab tracker needs a reachable repo. When the user picks one and n
 **Standards.** Detailed style conventions and explicit exceptions go in the coding standards document. Constraints an implementer must know before writing code stay in the guide, or in a reference document the guide names with its condition. The general and Java standards of the `code-review` skill are not copied into the project.
 
 ### 3. Write
+
+**The guide, when the project has none.** Write it from [GUIDE_TEMPLATE.md](./GUIDE_TEMPLATE.md). State only what you verified in the repository: run a build or test command before writing it down when that is cheap, and say what a command needs when it cannot run here. Leave out a section the project has nothing for, and say that a project has no tests when it has none. The guide holds facts of the project: no workflow, no advice that holds for any project, no skill and no personal tool.
+
+An existing guide keeps its content. When it lacks facts the template has, name them in the report and leave the writing to the user.
 
 **The tracker document.** Write it from [TRACKER_TEMPLATE.md](./TRACKER_TEMPLATE.md). It holds facts of this project only and names no skill and no tool: where issues live, the sentence on outside pull requests, the label table, and the project's own conventions for filing and linking issues. Leave the Conventions heading out when the project has none. For an "other" tracker, add the user's description of the workflow as a section of its own.
 
@@ -111,7 +116,7 @@ Then carry out what they approved. Move with `git mv` so that history follows th
 
 Tell the user:
 
-- What was written and where.
+- What was written and where, and whether the guide is new.
 - Which answers came from the repository, which from the policy and which from their standing preferences.
 - Each point where the policy overrode the standard layout or this skill's defaults.
 - What the migration did, and which documents still wait for their answer.

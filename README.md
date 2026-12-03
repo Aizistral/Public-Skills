@@ -58,7 +58,7 @@ The columns say what a partial install has to bring along:
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
-| `setup-agent-docs` | Sets up a project's tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling` |
+| `setup-agent-docs` | Sets up a project's guide, tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling` |
 | `issue-tracker` | Operates GitHub, GitLab or local markdown issues | any | [required](skills/issue-tracker/SETUP.md) | `setup-agent-docs` |
 | `triage` | Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs`, `grilling`, `domain-modeling` |
 | `domain-modeling` | Keeps a project's glossary and decision records | any | none | |
