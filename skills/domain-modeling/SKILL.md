@@ -79,9 +79,13 @@ If any of the three is missing, skip it. Use the format in [DECISION-RECORD-FORM
 
 A change to decided behaviour updates its record in the same change. When a change contradicts a record and nothing says the decision changed, tell the user before going on: either the change or the record is wrong, and that is theirs to say.
 
-Other agents meet this duty through the project guide. When you create a project's first record and the project has a guide (`AGENTS.md` or `CLAUDE.md`), add this line to it, with the path the records have there:
+### Tell the project guide
+
+Other agents meet the glossary and the records through the project guide (`AGENTS.md` or `CLAUDE.md`). When you create a project's glossary or its first record and the project has a guide, add the matching line to it, with the path the document has there:
 
 ```md
+[Glossary](GLOSSARY.md): the project's terms. Use them in code, tickets and documents.
+
 [Decisions](docs/decisions/): one record per subject, stating what is decided now and why. Read the records for the area you change. A change to decided behaviour updates its record in the same change; say so when a change contradicts one.
 ```
 

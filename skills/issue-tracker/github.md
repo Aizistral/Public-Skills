@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+For a project whose issues and specs live as GitHub issues. Use the `gh` CLI for all operations.
 
 ## Conventions
 
@@ -20,9 +20,9 @@ File issues only into the user's own repo. Never file into `mattpocock/skills` (
 
 ## Pull requests as a triage surface
 
-**PRs as a request surface: no.** _(Set to `yes` if this repo treats external PRs as feature requests; `/triage` reads this flag.)_
+The project's tracker document says whether pull requests from outside contributors are triaged as requests. Where it is silent, they are not.
 
-When set to `yes`, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
+When they are, PRs run through the same labels and states as issues, using the `gh pr` equivalents:
 
 - **Read a PR**: `gh pr view <number>`, then `gh pr view <number> --comments` (off a TTY, `--comments` prints only the comments, not the body), and `gh pr diff <number>` for the diff.
 - **List external PRs for triage**: `gh api --paginate 'repos/{owner}/{repo}/pulls?state=open' --jq '.[] | select(.author_association | IN("OWNER","MEMBER","COLLABORATOR") | not) | {number, title, author: .user.login, author_association, labels: [.labels[].name]}'`.

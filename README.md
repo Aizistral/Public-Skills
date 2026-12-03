@@ -18,7 +18,7 @@ Some skills bring scripts beside their `SKILL.md` and expect them to stay in the
 | `ask-matt`, `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2) |
 | `code-review`, `handoff`, `implement`, `prototype`, `setup-matt-pocock-skills`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
 | `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs |
-| `copilot`, `note-taker`, `skeleton` | Written here: ways of working on code with an agent |
+| `copilot`, `issue-tracker`, `note-taker`, `skeleton` | Written here: ways of working on code with an agent |
 | `skill-sources`, `display-slots`, `windows-desktop`, `minecraft-testing` | Written here: running agents on a machine, with its screen and its games |
 | `t3-code-source`, `t3-attachment-recovery`, `t3-release-review` | Written here: for [T3 Code](https://github.com/pingdotgg/t3code) |
 
