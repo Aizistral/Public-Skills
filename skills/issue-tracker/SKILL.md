@@ -29,6 +29,8 @@ Read the reference for the project's tracker:
 
 For any other tracker, the project's document describes the workflow in prose; follow it.
 
+When the tracker's command is missing or not signed in, tell the user, and point them to [SETUP.md](SETUP.md).
+
 When a skill says "publish to the issue tracker", create an issue there. When a skill says "fetch the relevant ticket", read that issue with its comments.
 
 ## Labels

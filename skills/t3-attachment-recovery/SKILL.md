@@ -17,6 +17,8 @@ When MCP does not supply enough information, run the bundled Python helper again
 python "$env:USERPROFILE/.agents/skills/t3-attachment-recovery/scripts/find_attachments.py" --thread-id '<exact-thread-id>'
 ```
 
+What the helper needs on the machine is in [SETUP.md](SETUP.md).
+
 Use `--message-id` to narrow a known message, or `--context-id` for the final ID in a `t3-context://v1/file/file_...` reference. Context IDs and attachment storage IDs differ; the helper joins them through message metadata. Thread IDs are opaque strings, including prefixes such as `mcp:`.
 
 The helper reads `~/.t3/userdata/statev2.sqlite` in SQLite read-only mode, inspects its schema, and emits only attachment metadata and matching local paths. It prefers V2 message rows even when legacy projections coexist. It does not export conversations or inspect provider sessions.
