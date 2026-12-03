@@ -1,6 +1,6 @@
 ---
 name: setup-matt-pocock-skills
-description: "Configure a project for the engineering skills: its issue tracker document, labels, project standards, and independent completion review."
+description: "Configure a project for the engineering skills: its issue tracker document, labels and project standards."
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Record what the engineering skills need to know about a project:
 
 - **Issue tracker**: `docs/issue-tracker.md`, the facts of this project's tracker. The operations for each kind of tracker belong to the `issue-tracker` skill and are not copied into the project.
 - **Guide lines**: one line in the project guide for each of the tracker document, the glossary and the decision records.
-- **Code review**: project-specific standards and the independent review required before completion.
+- **Coding standards**: `CODING_STANDARDS.md`, the project's own conventions and exceptions for the independent Standards reviewer.
 
 Write, then report. Explore, settle what the repository and the user's standing preferences settle, ask only what they leave open, write, and tell the user what was written. The user edits the files afterwards when something is off.
 
@@ -73,17 +73,7 @@ On GitHub or GitLab, create each label of the table that the tracker lacks (`gh 
 
 When the project has a glossary or decision records and the guide has no line for them, add the lines given under "Tell the project guide" in the `domain-modeling` skill. Resolve every link from the guide's location.
 
-**Completion review.** Add this section to the guide, or update it in place when it exists:
-
-```markdown
-## Code completion and review
-
-For every code change, read and follow `references/completion.md` of the `code-review` skill. Prototyping jobs and tasks that are limited to non-code changes are exempt from review, unless review is explicitly invoked by the user.
-```
-
-The completion workflow is named by its skill, so the guide holds no path into a skills folder. Keep completion policy in the referenced workflow rather than repeating it in project guides. Global instructions are outside this setup's scope.
-
-**Standards.** Write the project `CODING_STANDARDS.md` settled in step 1.
+**Standards.** Write the project `CODING_STANDARDS.md` settled in step 1. The guide gets no instruction to review code changes: that instruction belongs to each user's global instructions, as the `code-review` skill's `SETUP.md` describes, and global instructions are outside this setup's scope.
 
 ### 4. Move an older layout
 
@@ -91,7 +81,7 @@ A project set up earlier has `docs/agents/issue-tracker.md`, `docs/agents/triage
 
 - Write `docs/issue-tracker.md` from the facts in the old files: where issues live, the pull request sentence, the label mapping, and anything the project added to them. The commands in the old tracker file are dropped.
 - Delete the three old files, and `docs/agents/` when nothing else is in it.
-- Replace the `## Agent skills` section with the guide lines of step 3, keeping the completion section.
+- Replace the tracker, label and domain parts of the `## Agent skills` section with the guide lines of step 3. Leave its completion paragraph in place and tell the user it can go once their global instructions carry the line from the `code-review` skill's `SETUP.md`: removing it is the project's decision.
 
 If the user declines, leave the older layout as it is: the `issue-tracker` skill reads it.
 

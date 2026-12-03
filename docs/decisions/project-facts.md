@@ -10,6 +10,10 @@ Upstream writes the commands into every project, under `docs/agents/`. That was 
 
 The older layout is still read where a project has it, and the setup skill offers the move.
 
+## The instruction to review code changes
+
+The instruction that every code change goes through the completion workflow is one person's way of working, so it lives in that person's global instructions. [`SETUP.md`](../../skills/code-review/SETUP.md) of `code-review` gives the line. A project guide carries no such instruction, and the setup skill writes none; a guide that already has it keeps working. What a project contributes is facts: its coding standards and their exceptions, and checkpoints its guide places in the workflow.
+
 ## The setup skill writes, then reports
 
 `setup-matt-pocock-skills` settles what the repository and the user's standing preferences settle, asks only what they leave open, and reports what it wrote. Showing drafts for confirmation was dropped: the answers were the same in nearly every project, so the questions were the cost.

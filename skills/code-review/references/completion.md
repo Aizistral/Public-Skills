@@ -1,6 +1,6 @@
 # Completing code changes
 
-Used by implementing agents in enrolled projects and by the implement skill. Review-only requests use SKILL.md without performing implementation actions.
+Used by implementing agents whose instructions require it and by the implement skill. Review-only requests use SKILL.md without performing implementation actions.
 
 For Wastelayer ticket implementations, apply [Wastelayer ticket completion](wastelayer-ticket-completion.md)'s exceptions. Wastelayer assignments supply decision authority and finding dispositions that override the user-disposition requirements below. Other completion mechanics still apply.
 
