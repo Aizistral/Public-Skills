@@ -8,7 +8,7 @@ A project keeps one tracker document, `docs/issue-tracker.md`: where issues live
 
 Upstream writes the commands into every project, under `docs/agents/`. That was rejected: the copies drift from the skill that reads them, and a contributor who does not use these skills reads instructions that mean nothing in their setup. The price is that the mechanics reach an agent only through a skill it can invoke, which is why `issue-tracker` is open to model invocation.
 
-The older layout is still read where a project has it, and the setup skill offers the move.
+The older layout is still read where a project has it. Moving such a project to the new document is done by hand.
 
 ## The instruction to review code changes
 

@@ -23,7 +23,6 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `git remote -v` and `.git/config`: is this a GitHub or GitLab repo? Which one?
 - `AGENTS.md` and `CLAUDE.md` at the repo root: does either exist?
 - `docs/issue-tracker.md`: does this skill's output already exist?
-- `docs/agents/` and an `## Agent skills` section in the guide: the older layout, see step 4.
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
 - The labels the tracker already has (`gh label list` / `glab label list`).
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.)
@@ -75,16 +74,6 @@ When the project has a glossary or decision records and the guide has no line fo
 
 **Standards.** Write the project `CODING_STANDARDS.md` settled in step 1.
 
-### 4. Move an older layout
-
-A project set up earlier has `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md` and `docs/agents/domain.md`, and an `## Agent skills` section in its guide. Offer once to move it:
-
-- Write `docs/issue-tracker.md` from the facts in the old files: where issues live, the pull request sentence, the label mapping, and anything the project added to them. The commands in the old tracker file are dropped.
-- Delete the three old files, and `docs/agents/` when nothing else is in it.
-- Replace the Issue tracker, Triage labels and Domain docs parts of the `## Agent skills` section with the guide lines of step 3. Anything else the project keeps in that section stays as it is.
-
-If the user declines, leave the older layout as it is: the `issue-tracker` skill reads it.
-
-### 5. Report
+### 4. Report
 
 Tell the user what was written and where, which answers came from the repository and which from their standing preferences, and that the files can be edited directly. Re-running this skill is only necessary to switch issue trackers.
