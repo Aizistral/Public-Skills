@@ -55,7 +55,7 @@ End the report with a **Top recommendation** section: which candidate you'd tack
 
 **Decision record conflicts**: if a candidate contradicts an existing decision record, only surface it when the friction is real enough to warrant revisiting the decision. Mark it clearly in the card (e.g. a warning callout: _"contradicts the order storage record, but worth reopening because…"_). Don't list every theoretical refactor a record forbids.
 
-See [HTML-REPORT.md](HTML-REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
+See [HTML_REPORT.md](HTML_REPORT.md) for the full HTML scaffold, diagram patterns, and styling guidance.
 
 Do NOT propose interfaces yet. After the file is written, ask the user: "Which of these would you like to explore?"
 

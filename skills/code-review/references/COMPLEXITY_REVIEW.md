@@ -69,7 +69,7 @@ Stop investigating once you can explain the burden, the benefit and the practica
 
 ## 6. Return decisions backed by the investigation
 
-Use [reporting.md](reporting.md), the supplied archive location and round, and task-scoped `CPX-001` identifiers. For each finding, give the primary agent a self-contained decision:
+Use [REPORTING.md](REPORTING.md), the supplied archive location and round, and task-scoped `CPX-001` identifiers. For each finding, give the primary agent a self-contained decision:
 
 - **Current arrangement and evidence:** the behavior, responsible symbols and source locations, including relevant consumers.
 - **Maintenance burden and benefit:** what must be understood or coordinated, the concrete maintenance exercise exposing it, and what the arrangement buys.

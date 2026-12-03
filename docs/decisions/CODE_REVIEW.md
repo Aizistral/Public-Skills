@@ -28,4 +28,4 @@ The check sits in Standards because every reviewed change passes through it, and
 
 Complexity concerns do not enter the implementer's fix loop. Each goes to the user as a question with a recommendation, and the user accepts the burden, approves the change or chooses another direction. They are trade-offs that only the user can accept. Earlier approval of a requirement does not exempt it: the implementation may show a cost nobody saw when it was agreed.
 
-[Wastelayer](wastelayer.md) is the exception: its coordinator settles the concerns that stay inside the agreed requirements.
+[Wastelayer](WASTELAYER.md) is the exception: its coordinator settles the concerns that stay inside the agreed requirements.

@@ -1,6 +1,6 @@
 # Wastelayer ticket completion
 
-For ticket implementations assigned through Wastelayer. These exceptions to [completion.md](completion.md) apply only to the assigned ticket; retain its review exemptions, validation, commit preservation, and correction-round mechanics.
+For ticket implementations assigned through Wastelayer. These exceptions to [COMPLETION.md](COMPLETION.md) apply only to the assigned ticket; retain its review exemptions, validation, commit preservation, and correction-round mechanics.
 
 Run independent **Spec, then Standards** against the full ticket change. Return corrections to the corresponding axis until reviewed. Use [code-review](../SKILL.md)'s target preparation and reviewer briefs, with the decision authority and dispositions supplied in the assignment.
 

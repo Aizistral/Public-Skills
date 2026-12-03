@@ -9,7 +9,7 @@ With the skill folder installed and nothing else done, the skill runs when it is
 To have your agents review every code change before they hand it back, add this to your global instructions (`~/.claude/CLAUDE.md` for Claude Code, `~/.codex/AGENTS.md` for Codex):
 
 ```markdown
-For every code change, read and follow `references/completion.md` of the `code-review` skill. Prototyping jobs and tasks that are limited to non-code changes are exempt from review, unless review is explicitly invoked by the user.
+For every code change, read and follow `references/COMPLETION.md` of the `code-review` skill. Prototyping jobs and tasks that are limited to non-code changes are exempt from review, unless review is explicitly invoked by the user.
 ```
 
 The line belongs to your machine and not to a project guide. A project guide is read by every contributor's agent, and this workflow is yours: a contributor without the skill would read an instruction that means nothing in their setup.

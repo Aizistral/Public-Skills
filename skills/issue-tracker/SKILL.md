@@ -19,9 +19,9 @@ When the project has no such document, take the tracker from `git remote -v`: Gi
 
 Read the reference for the project's tracker:
 
-- [GitHub](github.md)
-- [GitLab](gitlab.md)
-- [Local markdown](local.md)
+- [GitHub](GITHUB.md)
+- [GitLab](GITLAB.md)
+- [Local markdown](LOCAL.md)
 
 For any other tracker, the project's document describes the workflow in prose; follow it.
 

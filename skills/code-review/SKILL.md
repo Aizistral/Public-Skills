@@ -5,11 +5,11 @@ description: "Review code changes with independent Spec and Complexity reviewers
 
 # Code review
 
-For Wastelayer ticket implementations, [Wastelayer ticket completion](references/wastelayer-ticket-completion.md) overrides stage selection. For all Wastelayer reviews, apply the decision authority and dispositions supplied in the review brief. The review mechanics and axis-specific briefs below still apply.
+For Wastelayer ticket implementations, [Wastelayer ticket completion](references/WASTELAYER_TICKET_COMPLETION.md) overrides stage selection. For all Wastelayer reviews, apply the decision authority and dispositions supplied in the review brief. The review mechanics and axis-specific briefs below still apply.
 
 Review the complete task change. Use **Spec + Complexity, then Standards** when called by `implement`, when work has a substantive specification such as a ticket, or when Spec review is explicitly requested (including requests using the former Standards + Spec terminology). Complexity accompanies Spec wherever it applies. Otherwise use **Standards only**; a brief ordinary request does not require Spec or Complexity.
 
-Review alone does not authorize code edits, commits, or pushes. Implementing callers follow [completion.md](references/completion.md) for corrections and handoff.
+Review alone does not authorize code edits, commits, or pushes. Implementing callers follow [COMPLETION.md](references/COMPLETION.md) for corrections and handoff.
 
 ## 1. Establish the review target
 
@@ -32,21 +32,21 @@ Resolve the authoritative project `AGENTS.md`/`CLAUDE.md` location, following an
 
 ## 4. Dispatch reviewers
 
-Read [reporting.md](references/reporting.md) and assign one task archive location and round number before dispatch. Use a dedicated subagent for each applicable axis, started with a fresh context window. Follow the session's model selection instructions. Reviewers inspect code and produce findings; they do not correct the implementation. The primary agent owns dispatch and preparation of user decisions.
+Read [REPORTING.md](references/REPORTING.md) and assign one task archive location and round number before dispatch. Use a dedicated subagent for each applicable axis, started with a fresh context window. Follow the session's model selection instructions. Reviewers inspect code and produce findings; they do not correct the implementation. The primary agent owns dispatch and preparation of user decisions.
 
-When Spec applies, dispatch Spec and Complexity in parallel against the same stable implementation. Collect both reports before review-driven corrections. For implementation, resolve user decisions and complete the Spec/Complexity correction rounds under [completion.md](references/completion.md) before dispatching Standards; for standalone review, use the return path in step 5 when decisions or corrections remain. For Standards-only review, dispatch Standards directly.
+When Spec applies, dispatch Spec and Complexity in parallel against the same stable implementation. Collect both reports before review-driven corrections. For implementation, resolve user decisions and complete the Spec/Complexity correction rounds under [COMPLETION.md](references/COMPLETION.md) before dispatching Standards; for standalone review, use the return path in step 5 when decisions or corrections remain. For Standards-only review, dispatch Standards directly.
 
 Give each reviewer the target/base SHAs or working-tree target, exact diff commands, task scope, resolved source paths, archive location, round number, and previous findings when present.
 
-**Standards brief:** Give the Standards reviewer the path to [Standards review](references/standards-review.md) and instruct it to read and follow that reference. It owns standards discovery, reading, and application, and returns findings with rule citations and coverage limitations.
+**Standards brief:** Give the Standards reviewer the path to [Standards review](references/STANDARDS_REVIEW.md) and instruct it to read and follow that reference. It owns standards discovery, reading, and application, and returns findings with rule citations and coverage limitations.
 
 **Spec brief:** Identify missing or partial requirements, unrequested behavior, and implementations that appear to satisfy the spec but behave incorrectly. Cite the requirement and code location, explain the consequence, and suggest a conceptual remedy. Preserve all actionable findings without a word cap.
 
-**Complexity brief:** Give the Complexity reviewer the path to [Complexity review](references/complexity-review.md) and instruct it to read and follow that reference. Supply the agreed outcomes, requirements, accepted tradeoffs and relevant integration context. It independently assesses maintenance burdens and prepares evidenced concerns for user judgment.
+**Complexity brief:** Give the Complexity reviewer the path to [Complexity review](references/COMPLEXITY_REVIEW.md) and instruct it to read and follow that reference. Supply the agreed outcomes, requirements, accepted tradeoffs and relevant integration context. It independently assesses maintenance burdens and prepares evidenced concerns for user judgment.
 
 Give the final Standards reviewer the settled requirements and user decisions. It assesses the chosen implementation within those decisions; ordinary Standards corrections return to Standards alone.
 
-Reviewers write their own immutable per-round reports when they have findings, following reporting.md. For a clean review, return a clear no-findings result and coverage limitations without creating a report file. Return report paths to the caller.
+Reviewers write their own immutable per-round reports when they have findings, following REPORTING.md. For a clean review, return a clear no-findings result and coverage limitations without creating a report file. Return report paths to the caller.
 
 ## 5. Return findings
 
@@ -54,4 +54,4 @@ Keep results separate by axis. Return all finding identifiers, report links, and
 
 For a standalone review, summarize findings per axis and link the original reports. If design/specification decisions or corrections remain necessary, return the Spec/Complexity findings with Standards explicitly pending; review alone does not authorize implementing their remedies. Resume the final stage when the settled implementation is available.
 
-For implementation, the primary agent presents user decisions and reconciles findings under [completion.md](references/completion.md). Accepted Complexity tradeoffs remain reportable; concerns awaiting user judgment are pending decisions, not recommendations the implementer may unilaterally defer.
+For implementation, the primary agent presents user decisions and reconciles findings under [COMPLETION.md](references/COMPLETION.md). Accepted Complexity tradeoffs remain reportable; concerns awaiting user judgment are pending decisions, not recommendations the implementer may unilaterally defer.
