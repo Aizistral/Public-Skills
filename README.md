@@ -27,8 +27,8 @@ The columns say what a partial install has to bring along:
 | `grill-me` | Starts that interview on request | any | none | `grilling` |
 | `grill-with-docs` | The same interview, writing glossary and decision records as it goes | any | none | `grilling`, `domain-modeling` |
 | `wayfinder` | Plans work too large for one session as a map of decision tickets | any | none | `issue-tracker`, `grilling`, `domain-modeling`, `research`, `prototype` |
-| `to-spec` | Turns the conversation into a spec on the tracker | any | none | `issue-tracker`, `setup-matt-pocock-skills` |
-| `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-matt-pocock-skills` |
+| `to-spec` | Turns the conversation into a spec on the tracker | any | none | `issue-tracker`, `setup-agent-docs` |
+| `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-questionnaire` | Turns a decision you cannot answer into questions for someone else | any | none | |
 | `research` | Investigates a question against primary sources, into a Markdown file | any | none | |
 | `prototype` | Builds a throwaway prototype to answer a design question | any | none | |
@@ -58,9 +58,9 @@ The columns say what a partial install has to bring along:
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
-| `setup-matt-pocock-skills` | Writes a project's tracker document, labels and coding standards | any | none | `issue-tracker`, `domain-modeling` |
-| `issue-tracker` | Operates GitHub, GitLab or local markdown issues | any | [required](skills/issue-tracker/SETUP.md) | `setup-matt-pocock-skills` |
-| `triage` | Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-matt-pocock-skills`, `grilling`, `domain-modeling` |
+| `setup-agent-docs` | Sets up a project's tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling` |
+| `issue-tracker` | Operates GitHub, GitLab or local markdown issues | any | [required](skills/issue-tracker/SETUP.md) | `setup-agent-docs` |
+| `triage` | Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs`, `grilling`, `domain-modeling` |
 | `domain-modeling` | Keeps a project's glossary and decision records | any | none | |
 | `writing-for-agents` | How to write skills and agent instructions | any | none | |
 
@@ -87,8 +87,8 @@ The columns say what a partial install has to bring along:
 
 | Skills | Origin |
 | --- | --- |
-| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2) |
-| `code-review`, `handoff`, `implement`, `prototype`, `setup-matt-pocock-skills`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
+| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills and the paths of project documents |
+| `code-review`, `handoff`, `implement`, `prototype`, `setup-agent-docs`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `setup-agent-docs` is its `setup-matt-pocock-skills`; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
 | `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs |
 | Every other skill | Written here |
 
@@ -103,7 +103,7 @@ The forks came from the private repositories they were developed in, without the
 - **Setup lives in `SETUP.md` beside the skill,** never in `SKILL.md`: it is read once by whoever installs the skill, not on every use. Every skill that needs more than its folder has one.
 - **A skill limited to one agent says so in its description,** so that it does not load elsewhere.
 - **Every skill has a row in the catalogue above.** Update the row in the change that adds a skill, removes one, or changes what it needs or names.
-- **Refresh the copies deliberately:** compare the upstream changes before copying them over. A fork is never overwritten by a refresh.
+- **Refresh the copies deliberately:** compare the upstream changes before copying them over, and keep this repository's skill names and document paths in them. A fork is never overwritten by a refresh.
 
 ## Licence
 

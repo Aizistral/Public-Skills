@@ -18,7 +18,7 @@ The line belongs to your machine and not to a project guide. A project guide is 
 
 A project states facts, without naming this skill:
 
-- **Coding standards** in `CODING_STANDARDS.md` beside the project guide. The Standards reviewer finds the file there; the guide needs no link to it.
+- **Coding standards** in `docs/CODING_STANDARDS.md`, relative to the project guide. The Standards reviewer finds the file there; the guide needs no link to it.
 - **Exceptions** in the same file: for example a credential that is checked in on purpose, so that the reviewer does not report it.
 - **Checkpoints** in the project guide: a workflow to read at task start, or a decision the user makes before review. The completion workflow performs each where the guide places it.
 

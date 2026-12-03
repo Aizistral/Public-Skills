@@ -22,7 +22,7 @@ Review alone does not authorize code edits, commits, or pushes. Implementing cal
 
 ## 2. Resolve the spec when that axis applies
 
-Use the supplied ticket, spec, or agreed conversation requirements. Follow project `AGENTS.md`/`CLAUDE.md` pointers to issue-tracker configuration, including external project documentation. Resolve paths relative to the containing document; `docs/issue-tracker.md` in the source checkout is the default location, and `docs/agents/issue-tracker.md` an older one. Missing the default file does not require rerunning setup when a project pointer exists.
+Use the supplied ticket, spec, or agreed conversation requirements. The project's tracker document is `docs/ISSUE_TRACKER.md`, relative to the project guide wherever that guide is kept.
 
 Fetch referenced tickets using the project's tracker workflow. Include relevant user clarifications and accepted tradeoffs. If a request for Spec review has no discoverable requirements, ask for them; if the user confirms there is no spec, use Standards only and report that Spec and its accompanying Complexity axis were skipped. An inaccessible required source is incomplete coverage, not a passed review.
 

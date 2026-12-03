@@ -5,45 +5,47 @@ description: Build and sharpen a project's domain model. Use when discussing cod
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `docs/GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
 
 ## File structure
 
-Most repos have a single context:
+Most repos have a single context. Paths are relative to the project guide (`AGENTS.md` or `CLAUDE.md`), wherever that guide is kept:
 
 ```
 /
-├── GLOSSARY.md
 ├── docs/
+│   ├── GLOSSARY.md
 │   └── decisions/
-│       ├── order-storage.md
-│       └── write-model-database.md
+│       ├── ORDER_STORAGE.md
+│       └── WRITE_MODEL_DATABASE.md
 └── src/
 ```
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+If `docs/GLOSSARY_MAP.md` exists, the repo has multiple contexts. The map points to where each one lives:
 
 ```
 /
-├── GLOSSARY-MAP.md
 ├── docs/
+│   ├── GLOSSARY_MAP.md
 │   └── decisions/                    ← system-wide decisions
 ├── src/
 │   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/decisions/           ← context-specific decisions
+│   │   └── docs/
+│   │       ├── GLOSSARY.md
+│   │       └── decisions/           ← context-specific decisions
 │   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/decisions/
+│       └── docs/
+│           ├── GLOSSARY.md
+│           └── decisions/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/decisions/` exists, create it when the first decision record is needed.
+Create files lazily: only when you have something to write. If no `docs/GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/decisions/` exists, create it when the first decision record is needed.
 
 ## During the session
 
 ### Challenge against the glossary
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with the existing language in `docs/GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
@@ -57,11 +59,11 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Update the glossary inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+When a term is resolved, update `docs/GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
+`docs/GLOSSARY.md` should be totally devoid of implementation details. Do not treat `docs/GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
 ### Offer decision records sparingly
 
@@ -73,7 +75,7 @@ Only offer to record a decision when all three are true:
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip it. Use the format in [DECISION-RECORD-FORMAT.md](./DECISION-RECORD-FORMAT.md): it also says what a record leaves to tickets and code comments, and how to write in a project that holds numbered ADRs under `docs/adr/`.
+If any of the three is missing, skip it. Use the format in [DECISION-RECORD-FORMAT.md](./DECISION-RECORD-FORMAT.md): it also says what a record leaves to tickets and code comments.
 
 ### Keep records current
 
@@ -84,7 +86,7 @@ A change to decided behaviour updates its record in the same change. When a chan
 Other agents meet the glossary and the records through the project guide (`AGENTS.md` or `CLAUDE.md`). When you create a project's glossary or its first record and the project has a guide, add the matching line to it, with the path the document has there:
 
 ```md
-[Glossary](GLOSSARY.md): the project's terms. Use them in code, tickets and documents.
+[Glossary](docs/GLOSSARY.md): the project's terms. Use them in code, tickets and documents.
 
 [Decisions](docs/decisions/): one record per subject, stating what is decided now and why. Read the records for the area you change. A change to decided behaviour updates its record in the same change; say so when a change contradicts one.
 ```

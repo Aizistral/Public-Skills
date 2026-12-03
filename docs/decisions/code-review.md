@@ -4,7 +4,7 @@ Review is split between independent reviewers, each with one duty. This record c
 
 ## Standards belong to the reviewer
 
-Coding standards are found, read and applied by the independent Standards reviewer. The implementing agent does not load them: it meets a rule as a finding, and may read that rule to understand or dispute it. A project guide therefore carries no link to its `CODING_STANDARDS.md`; the reviewer finds the file beside the guide.
+Coding standards are found, read and applied by the independent Standards reviewer. The implementing agent does not load them: it meets a rule as a finding, and may read that rule to understand or dispute it. A project guide therefore needs no link to its coding standards; the reviewer finds the file at `docs/CODING_STANDARDS.md`, relative to the guide.
 
 This keeps the implementer's context on the task and makes the review independent of what the implementer already believed it had followed. The price is correction rounds for rules the implementer could have obeyed the first time, which is why purely mechanical rules are better enforced by a formatter or linter than moved back into the implementer's reading.
 

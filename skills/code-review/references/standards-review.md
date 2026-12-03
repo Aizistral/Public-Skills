@@ -12,13 +12,13 @@ Read these shared standards directly, without requiring project imports:
 - [Java standards](java-standards.md) for Java changes.
 - [Smell baseline](smell-baseline.md) as advisory design heuristics.
 
-Read the authoritative project guide supplied by the caller, following delegation from source-checkout instructions when necessary. Look for `CODING_STANDARDS.md` beside that guide, including when the guide lives outside the source checkout; no link from the guide is required. If no project guide exists, use the source checkout root for this lookup. Honor a declared alternative standards location. Also inspect applicable source-repository standards such as `CONTRIBUTING.md` and scoped instructions. Follow applicable references and resolve paths from each containing document. Report unreadable required documents as incomplete coverage.
+Read the authoritative project guide supplied by the caller, following delegation from source-checkout instructions when necessary. Look for `docs/CODING_STANDARDS.md` relative to that guide, wherever the guide is kept; no link from the guide is required. If no project guide exists, use the source checkout root for this lookup. Also inspect applicable source-repository standards such as `CONTRIBUTING.md` and scoped instructions. Follow applicable references and resolve paths from each containing document. Report unreadable required documents as incomplete coverage.
 
 Check applicable implementation constraints too: where the project guide names guidance for a kind of code, consult it when the changed code triggers it.
 
 ## Check decision records
 
-Read the project's decision records for the area the change touches: `docs/decisions/`, a context's own `docs/decisions/`, or numbered ADRs under `docs/adr/`. Report as a requirement breach a change that contradicts a record it did not update. When the task plainly intended the new behaviour, the remedy is routine: update the record. When nothing says the decision changed, mark the finding as needing the user's decision: either the change or the record is wrong, and that is theirs to say.
+Read the project's decision records for the area the change touches: `docs/decisions/` relative to the project guide, and a context's own `docs/decisions/`. Report as a requirement breach a change that contradicts a record it did not update. When the task plainly intended the new behaviour, the remedy is routine: update the record. When nothing says the decision changed, mark the finding as needing the user's decision: either the change or the record is wrong, and that is theirs to say.
 
 ## Apply standards and report findings
 

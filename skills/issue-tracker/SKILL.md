@@ -11,13 +11,9 @@ A project states the facts of its tracker in one document. This skill holds the 
 
 Read the project's tracker document. It says where issues live, whether pull requests from outside contributors are triaged as requests, what each label means, and which conventions the project has for filing and linking issues. Where a convention there differs from a reference below, the project's convention applies.
 
-Look for it in this order:
+The document is `docs/ISSUE_TRACKER.md`. The path is relative to the project guide (`AGENTS.md` or `CLAUDE.md`), wherever that guide is kept.
 
-1. Where the project guide (`AGENTS.md` or `CLAUDE.md`) points, resolving the path from the guide even when it lives outside the source checkout.
-2. `docs/issue-tracker.md` in the source checkout.
-3. `docs/agents/issue-tracker.md` with `docs/agents/triage-labels.md`, from an older layout. Read them as the same facts.
-
-When the project has none of these, take the tracker from `git remote -v`: GitHub or GitLab when a remote points there, local markdown when there is no remote. Tell the user once that `/setup-matt-pocock-skills` records these facts for the project.
+When the project has no such document, take the tracker from `git remote -v`: GitHub or GitLab when a remote points there, local markdown when there is no remote. Tell the user once that `/setup-agent-docs` records these facts for the project.
 
 ## Operations
 

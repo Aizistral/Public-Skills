@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Agent Docs"
+  short_description: "Set up a project's agent documents"
+policy:
+  allow_implicit_invocation: false

@@ -2,7 +2,7 @@
 
 A decision record states what is decided about one subject now, and why. It is the project's standing decision on that subject, not a log of how it was reached: when the decision changes the record is rewritten in place, and when the feature goes the record is deleted. Git keeps the earlier text.
 
-Records live in `docs/decisions/`, one file per subject, named for the subject and without a number: `docs/decisions/order-storage.md`. Create the directory lazily: only when the first record is needed.
+Records live in `docs/decisions/`, one file per subject, named for the subject in upper case with underscores and without a number: `docs/decisions/ORDER_STORAGE.md`. Create the directory lazily: only when the first record is needed.
 
 ## Template
 
@@ -52,7 +52,3 @@ A record must stay true while the code beneath it is refactored, so it speaks of
 | A reason that only makes sense beside one piece of code | A comment at that code |
 | How the decision was reached: the options tried and their order | The ticket where it happened |
 | Deferred work and open proposals | A ticket, linked from the record when it explains a gap |
-
-## Projects with `docs/adr/`
-
-A project may hold numbered ADRs from before this format. Read them as decisions in force. When about to write there, offer once to convert the directory: one record per subject under `docs/decisions/`, with superseded text and session history dropped. If the user declines, add a file in the existing numbered naming and follow every other rule here.
