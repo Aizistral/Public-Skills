@@ -16,6 +16,10 @@ Read the authoritative project guide supplied by the caller, following delegatio
 
 Check applicable implementation constraints too: where the project guide names guidance for a kind of code, consult it when the changed code triggers it.
 
+## Check decision records
+
+Read the project's decision records for the area the change touches: `docs/decisions/`, a context's own `docs/decisions/`, or numbered ADRs under `docs/adr/`. Report as a requirement breach a change that contradicts a record it did not update. When the task plainly intended the new behaviour, the remedy is routine: update the record. When nothing says the decision changed, mark the finding as needing the user's decision: either the change or the record is wrong, and that is theirs to say.
+
 ## Apply standards and report findings
 
 Explicit project exceptions override shared standards; existing code alone is not an exception, unless a project standard defines a scope of established usage. Apply rules to new/changed code and directly necessary adjustments, not unrelated cleanup. Preserve the distinction between requirements, preferences, and heuristic smells. Documented standards override the smell baseline. Skip checks already enforced by tooling, while reporting failed or missing required validation separately.

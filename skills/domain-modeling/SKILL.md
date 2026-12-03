@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing a decision record (ADR).
 ---
 
 # Domain Modeling
@@ -15,9 +15,9 @@ Most repos have a single context:
 /
 ├── GLOSSARY.md
 ├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
+│   └── decisions/
+│       ├── order-storage.md
+│       └── write-model-database.md
 └── src/
 ```
 
@@ -27,17 +27,17 @@ If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The m
 /
 ├── GLOSSARY-MAP.md
 ├── docs/
-│   └── adr/                          ← system-wide decisions
+│   └── decisions/                    ← system-wide decisions
 ├── src/
 │   ├── ordering/
 │   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
+│   │   └── docs/decisions/           ← context-specific decisions
 │   └── billing/
 │       ├── GLOSSARY.md
-│       └── docs/adr/
+│       └── docs/decisions/
 ```
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/decisions/` exists, create it when the first decision record is needed.
 
 ## During the session
 
@@ -63,12 +63,26 @@ When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up:
 
 `GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
 
-### Offer ADRs sparingly
+### Offer decision records sparingly
 
-Only offer to create an ADR when all three are true:
+A **decision record** is the project's standing decision on one subject: one file per subject, rewritten in place when the decision changes. Where another skill says ADR, it means a decision record.
+
+Only offer to record a decision when all three are true:
 
 1. **Hard to reverse**: the cost of changing your mind later is meaningful
 2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
 3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
 
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+If any of the three is missing, skip it. Use the format in [DECISION-RECORD-FORMAT.md](./DECISION-RECORD-FORMAT.md): it also says what a record leaves to tickets and code comments, and how to write in a project that holds numbered ADRs under `docs/adr/`.
+
+### Keep records current
+
+A change to decided behaviour updates its record in the same change. When a change contradicts a record and nothing says the decision changed, tell the user before going on: either the change or the record is wrong, and that is theirs to say.
+
+Other agents meet this duty through the project guide. When you create a project's first record and the project has a guide (`AGENTS.md` or `CLAUDE.md`), add this line to it, with the path the records have there:
+
+```md
+[Decisions](docs/decisions/): one record per subject, stating what is decided now and why. Read the records for the area you change. A change to decided behaviour updates its record in the same change; say so when a change contradicts one.
+```
+
+A project without a guide gets nothing added.
