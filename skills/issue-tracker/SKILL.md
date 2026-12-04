@@ -31,7 +31,7 @@ When a skill says "publish to the issue tracker", create an issue there. When a 
 
 ## Labels
 
-Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, and of two category roles: `bug` and `enhancement`. The label table in the project's document gives the label string for each. A row with a Role entry is the project's own label standing in for that role: apply that label where a skill names the role. Without a table, each role's name is its label.
+Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, and of two category roles: `bug` and `enhancement`. The label table in the project's document gives the label string for each. A row with a Role entry is the project's own label standing in for that role: apply that label where a skill names the role. A role the table does not list, or any role when there is no table, takes its own name as its label.
 
 ## Filing and commenting
 
