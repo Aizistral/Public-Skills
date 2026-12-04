@@ -27,17 +27,17 @@ For any other tracker, the project's document describes the workflow in prose; f
 
 When the tracker's command is missing or not signed in, tell the user, and point them to [SETUP.md](SETUP.md).
 
-When a skill says "publish to the issue tracker", create an issue there. When a skill says "fetch the relevant ticket", read that issue with its comments.
+When a skill says "publish to the issue tracker", file an issue there under **Filing and commenting** below. When a skill says "fetch the relevant ticket", read that issue with its comments.
 
 ## Labels
 
-Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, and of two category roles: `bug` and `enhancement`. The label table in the project's document gives the label string for each. A row with a Role entry is the project's own label standing in for that role: apply that label where a skill names the role. A role the table does not list, or any role when there is no table, takes its own name as its label.
+Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, and of two category roles: `bug` and `enhancement`. Where a skill names a role, apply the label the project's label table maps to it; a row with a Role entry is the project's own label standing in for that role. A role with no mapping takes its own name as its label.
 
 ## Filing and commenting
 
 These rules hold for every ticket you file and every comment you post, whichever skill or request leads to it. The reference for the tracker gives the operation each rule needs.
 
-- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan, spec or map it drafted with the user are filed as planned.
+- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request, one search per set of terms. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan, spec or map it drafted with the user are filed as planned.
 - **State.** A new ticket's triage state is the first of these that applies:
   1. the state the user names;
   2. the labelling rule of the skill doing the filing, including a rule that gives the ticket no triage label at all;
@@ -46,5 +46,5 @@ These rules hold for every ticket you file and every comment you post, whichever
 
   The state is a role: apply its label as **Labels** above maps it.
 - **Category.** When the state did not come from the filing skill's rule (step 2), add the `bug` or `enhancement` role if the ticket plainly is one; otherwise leave the category to triage.
-- **Missing label.** When the tracker lacks a label the ticket should carry, create it, then apply it.
+- **Missing label.** When the tracker lacks a label the ticket should carry, create it, with its meaning from the project's label table as the description where the tracker takes one, then apply it.
 - **Comments on ready tickets.** When a comment changes the scope of a ticket in the `ready-for-agent` or `ready-for-human` role, the label stays, and your reply to the user says the ticket may need triage again.
