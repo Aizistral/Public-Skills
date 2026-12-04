@@ -7,8 +7,9 @@ For a project whose issues and specs live as markdown files in `.scratch/`.
 - One feature per directory: `.scratch/<feature-slug>/`
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- Triage state is recorded as a `Status:` line near the top of each issue file (the label strings come from the project's label table)
+- Triage state is recorded as a `Status:` line near the top of each issue file (the label strings come from the project's label table), and a category as a `Category:` line beside it. Labels are free text, so a missing label needs no creation step.
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- To search for an existing issue, grep the issue files under `.scratch/` for the subject's terms, once per set of terms, and pass over files whose `Status:` shows them closed, such as `resolved` or `wontfix`.
 
 ## When a skill says "publish to the issue tracker"
 

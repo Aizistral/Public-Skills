@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, labelling, linking or closing issues, tickets, specs or wayfinder maps."
+description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, labelling, linking or closing issues, tickets, specs or wayfinder maps."
 ---
 
 # Issue tracker
@@ -32,3 +32,19 @@ When a skill says "publish to the issue tracker", create an issue there. When a 
 ## Labels
 
 Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`. The label table in the project's document gives the label string for each. A row with a Role entry is the project's own label standing in for that role: apply that label where a skill names the role. Without a table, each role's name is its label.
+
+## Filing and commenting
+
+These rules hold for every ticket you file and every comment you post, whichever skill or request leads to it. The reference for the tracker gives the operation each rule needs.
+
+- **Search first.** Before filing, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request. Where such a ticket exists, comment on it instead of filing a duplicate.
+- **State.** A new ticket's triage state is the first of these that applies:
+  1. the state the user names;
+  2. the labelling rule of the skill doing the filing, including a rule that gives the ticket no triage label at all;
+  3. the convention in the project's tracker document;
+  4. the `needs-triage` role.
+
+  The state is a role: apply its label as **Labels** above maps it.
+- **Category.** Add `bug` or `enhancement` when the ticket plainly is one, unless the filing skill limits the ticket's labels; otherwise leave the category to triage.
+- **Missing label.** When the tracker lacks a label the ticket should carry, create it, then apply it.
+- **Comments on ready tickets.** When a comment changes the scope of a ticket in the `ready-for-agent` or `ready-for-human` role, the label stays, and your reply to the user says the ticket may need triage again.
