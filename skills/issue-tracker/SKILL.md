@@ -37,7 +37,7 @@ Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agen
 
 These rules hold for every ticket you file and every comment you post, whichever skill or request leads to it. The reference for the tracker gives the operation each rule needs.
 
-- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request. A search that returns a full page of results has not shown that nothing matches: narrow the terms or fetch more. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan, spec or map it drafted with the user are filed as planned.
+- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan, spec or map it drafted with the user are filed as planned.
 - **State.** A new ticket's triage state is the first of these that applies:
   1. the state the user names;
   2. the labelling rule of the skill doing the filing, including a rule that gives the ticket no triage label at all;
