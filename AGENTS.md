@@ -10,7 +10,9 @@ Public Skills publishes agent skills for Claude Code and Codex: an engineering w
 
 ## Changing a skill
 
-Every change to a skill, an issue or a decision record follows [Maintaining](README.md#maintaining) in the README. A change to a copied or forked skill also keeps [Where the skills come from](README.md#where-the-skills-come-from) true.
+Every change to a skill, an issue or a decision record follows [Maintaining](README.md#maintaining) in the README.
+
+This repository is public. Skills, issues, comments and decision records name nothing private: no machine, account, private repository or internal project of the maintainer, and no skill outside this repository. An issue or comment may cite private background only by an anonymous identifier, as Maintaining describes; a decision record cites none at all. A change to a copied or forked skill also keeps [Where the skills come from](README.md#where-the-skills-come-from) true.
 
 The repository has no build and no tests.
 
