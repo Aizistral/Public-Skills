@@ -46,5 +46,5 @@ These rules hold for every ticket you file and every comment you post, whichever
 
   The state is a role: apply its label as **Labels** above maps it.
 - **Category.** When the state did not come from the filing skill's rule (step 2), add the `bug` or `enhancement` role if the ticket plainly is one; otherwise leave the category to triage.
-- **Missing label.** When the tracker lacks a label the ticket should carry, create it, with its meaning from the project's label table as the description where the tracker takes one, then apply it.
+- **Missing label.** When the tracker lacks a label the ticket should carry, create it, then apply it. When the project's label table gives the label a meaning, that meaning is its description.
 - **Comments on ready tickets.** When a comment changes the scope of a ticket in the `ready-for-agent` or `ready-for-human` role, the label stays, and your reply to the user says the ticket may need triage again.
