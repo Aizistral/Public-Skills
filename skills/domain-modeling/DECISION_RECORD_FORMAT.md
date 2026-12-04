@@ -14,7 +14,7 @@ Records live in `docs/decisions/`, one file per subject, named for the subject i
 
 That's it. A record can be a single paragraph. A subject with several decided aspects gets a section per aspect, each stating its decision and the reason.
 
-A rejected alternative earns one sentence, with its reason, only when a future reader would otherwise propose it again.
+A rejected alternative belongs in the record whenever there was a reason for rejecting it: name the alternative and give that reason.
 
 ## New record or existing one
 
@@ -47,8 +47,9 @@ A record must stay true while the code beneath it is refactored, so it speaks of
 | Content | Where it goes |
 | --- | --- |
 | What is decided now, and why | The record |
+| Rejected alternatives and the reasons for rejecting them | The record |
 | Names of exported API | The record: changing one is already a visible event |
 | Internal class and method names, commit hashes, dates, review finding numbers | Left out |
 | A reason that only makes sense beside one piece of code | A comment at that code |
-| How the decision was reached: the options tried and their order | The ticket where it happened |
+| How the decision was reached: the order options were tried in and the discussion along the way | The ticket where it happened |
 | Deferred work and open proposals | A ticket, linked from the record when it explains a gap |
