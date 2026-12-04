@@ -51,7 +51,7 @@ For each candidate, render a card with:
 
 End the report with a **Top recommendation** section: which candidate you'd tackle first and why.
 
-**Use `docs/GLOSSARY.md` vocabulary for the domain, and the `/codebase-design` vocabulary for the architecture.** If `docs/GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
+**Use `docs/GLOSSARY.md` vocabulary for the domain, and the `codebase-design` vocabulary for the architecture.** If `docs/GLOSSARY.md` defines "Order," talk about "the Order intake module," not "the FooBarHandler," and not "the Order service."
 
 **Decision record conflicts**: if a candidate contradicts an existing decision record, only surface it when the friction is real enough to warrant revisiting the decision. Mark it clearly in the card (e.g. a warning callout: _"contradicts the order storage record, but worth reopening because…"_). Don't list every theoretical refactor a record forbids.
 

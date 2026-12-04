@@ -13,7 +13,7 @@ Read the project's tracker document. It says where issues live, whether pull req
 
 The document is `docs/ISSUE_TRACKER.md`. The path is relative to the project guide (`AGENTS.md` or `CLAUDE.md`), wherever that guide is kept.
 
-When the project has no such document, take the tracker from `git remote -v`: GitHub or GitLab when a remote points there, local markdown when there is no remote. Tell the user once that `/setup-agent-docs` records these facts for the project.
+When the project has no such document, take the tracker from `git remote -v`: GitHub or GitLab when a remote points there, local markdown when there is no remote. Tell the user once that the `setup-agent-docs` skill records these facts for the project.
 
 ## Operations
 

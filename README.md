@@ -87,7 +87,7 @@ The columns say what a partial install has to bring along:
 
 | Skills | Origin |
 | --- | --- |
-| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills and the paths of project documents |
+| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills, the paths of project documents and how they name other skills |
 | `code-review`, `handoff`, `implement`, `prototype`, `setup-agent-docs`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `setup-agent-docs` is its `setup-matt-pocock-skills`; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
 | `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs |
 | Every other skill | Written here |
@@ -103,7 +103,7 @@ The forks came from the private repositories they were developed in, without the
 - **Setup lives in `SETUP.md` beside the skill,** never in `SKILL.md`: it is read once by whoever installs the skill, not on every use. Every skill that needs more than its folder has one.
 - **A skill limited to one agent says so in its description,** so that it does not load elsewhere.
 - **Every skill has a row in the catalogue above.** Update the row in the change that adds a skill, removes one, or changes what it needs or names.
-- **Refresh the copies deliberately:** compare the upstream changes before copying them over, and keep this repository's skill names and document paths in them. A fork is never overwritten by a refresh.
+- **Refresh the copies deliberately:** compare the upstream changes before copying them over, and keep this repository's skill names and document paths in them, naming skills without upstream's leading slash. A fork is never overwritten by a refresh.
 
 ## Licence
 

@@ -29,7 +29,7 @@ Needs `Xvfb`, `openbox`, `xprop`, `xdotool`, ImageMagick's `import`, a systemd u
 
    `desk` opens a remote desktop session through Mutter's own D-Bus API, as `gnome-remote-desktop` does, which asks for no consent. GNOME Shell's screenshot API and the desktop portals do not serve it: the first refuses callers it does not know, the second asks the user. Each command records the primary monitor into a PipeWire stream, which gives both the screenshot and the coordinates of the pointer, in physical pixels whatever the display scale.
 
-4. Write the machine's notes on slots in its repository: which renderer suits what, what a heavy program costs there, and how to reach the physical display. Name that file in the machine's global instructions, next to the line that sends GUI work to `$display-slots`.
+4. Write the machine's notes on slots in its repository: which renderer suits what, what a heavy program costs there, and how to reach the physical display. Name that file in the machine's global instructions, next to the line that sends GUI work to the `display-slots` skill.
 
 ## How a slot is built
 
