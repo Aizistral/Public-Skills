@@ -7,10 +7,10 @@ For a project whose issues and specs live as GitLab issues. Use the [`glab`](htt
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.
 - **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.
 - **List issues**: `glab issue list -O json` with appropriate `--label` filters.
-- **Search for an existing issue**: `glab issue list --search "<terms>" -O json`, once per set of terms. It lists open issues and searches titles and descriptions; comments are not searched.
+- **Search for an existing issue**: `glab issue list --search "<terms>" --per-page 100 -O json`, once per set of terms. It lists open issues and searches titles and descriptions; comments are not searched. `--per-page` sets the page size, 30 by default, and `--page` fetches the next.
 - **Comment on an issue**: `glab issue note <number> --message "..."`. GitLab calls comments "notes".
 - **Apply / remove labels**: `glab issue update <number> --label "..."` / `--unlabel "..."`. Multiple labels can be comma-separated or by repeating the flag.
-- **Create a missing label**: `glab label create --name "<name>" --description "..."`, with the meaning from the project's label table when it lists the label, before applying it. GitLab would otherwise create the label silently on first use, with no description. `glab label list` shows the labels the project has.
+- **Create a missing label**: `glab label create --name "<name>" --description "..."`, with the meaning from the project's label table when it lists the label. Applying a label the project lacks creates it silently, with no description. Check one label by its exact name with `glab api "projects/:fullpath/labels/<name>"` (spaces as `%20`), which answers 404 when the label is missing.
 - **Close**: `glab issue close <number>`. `glab issue close` does not accept a closing comment, so post the explanation first with `glab issue note <number> --message "..."`, then close.
 - **Merge requests**: GitLab calls PRs "merge requests". Use `glab mr create`, `glab mr view`, `glab mr note`, etc., the same shape as `gh pr ...` with `mr` in place of `pr` and `note`/`--message` in place of `comment`/`--body`.
 
