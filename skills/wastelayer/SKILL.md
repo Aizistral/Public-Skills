@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Wastelayer
 
-Coordinate end-to-end implementation of a well-defined spec and its tickets on an integration branch. Dispatch ready tickets concurrently, each implementer in its own checkout; integrate serially and unlock dependents after prerequisites are integrated. Planning and ticket creation precede this workflow.
+Coordinate end-to-end implementation of a well-defined spec and its tickets on an integration branch. Dispatch ready tickets concurrently, each implementer isolated from the others; integrate serially and unlock dependents after prerequisites are integrated. Planning and ticket creation precede this workflow.
 
 ## Establish the implementation unit
 
 Read the spec, tickets, subsequent clarifications, and supplied prototypes or prewritten interfaces. Follow project instruction pointers to tracker and domain documents, resolving paths from the containing document. Reconcile requirements, contracts, dependencies, and the authorized delivery endpoint sufficiently to assign coherent work. Raise discovered contradictions; a fresh exhaustive specification audit is not an entry requirement.
 
-Record the original branch, pre-task HEAD, and existing edits. Keep that task base fixed through final review. Create the integration branch in your own checkout. Follow [checkouts](../checkouts/SKILL.md) for when that checkout cannot serve and for the isolated checkout each concurrent implementer needs, each starting from a committed integration revision.
+Record the original branch, pre-task HEAD, and existing edits. Keep that task base fixed through final review. Settle where the work happens under [checkouts](../checkouts/SKILL.md) before creating anything: first your own checkout, where the integration branch is then created, and then an isolated checkout for each concurrent implementer, starting from a committed integration revision. Where implementers cannot be isolated, dispatch tickets one at a time.
 
 Before parallel implementation, dispatch a compatibility aligner to assess ticket boundaries, shared interfaces, dependencies, and likely overlap. Establish ownership of shared work and communicate it to implementers.
 
