@@ -4,16 +4,12 @@
 
 ## When a prototype may be retired
 
-All three must hold. Where one is in doubt, keep the prototype and report why.
-
-- **Answered.** The verdict is recorded and no revision is waiting for feedback.
-- **Free of dependants.** No open pull or merge request carries it, and no other branch or worktree builds on it.
-- **Yours to retire.** An agent made it for this question. A branch a person created, or one that holds someone else's commits, stays, and you report it.
+Once its question is **answered**: the verdict is recorded and no revision is waiting for feedback. Where that is in doubt, keep the prototype and report why.
 
 ## Standalone
 
 1. **Commit what Git does not hold yet**: a presented state still uncommitted, and every file the prototype needs to run, ignored ones included.
-2. **Build the archive** from the revision that answered the question, in the prototype's repository:
+2. **Build the archive** in the prototype's repository. `<revision>` is the tip of the branch that answered the question, with step 1's commit on it:
 
    ```sh
    git bundle create history.bundle --all
@@ -34,10 +30,11 @@ How much is preserved depends on what became of the prototype:
 - **Superseded, and substantive.** Record the conclusions on the ticket, then preserve the branch as an incremental bundle against a durable base:
 
   ```sh
-  git bundle create <experiment>.bundle <base>..<branch>
+  mkdir -p ~/.agents/prototypes/<project>
+  git bundle create ~/.agents/prototypes/<project>/<experiment>.bundle <base>..<branch>
   ```
 
-  `<base>` is a commit that the project's default branch holds on the remote. Verify in a fresh clone of the remote: `git fetch <path>/<experiment>.bundle <branch>:<branch>` must succeed, and `git rev-parse <branch>` must give the original tip. Deliver the bundle the way a standalone archive is delivered, with the base's hash and that fetch command as the restore instructions. A bundle holds commits only. Commit uncommitted inputs first, and name in the instructions whatever the prototype needs from outside Git, such as external services and large assets, or pack it beside the bundle.
+  `<base>` is a commit that the project's default branch holds on the remote. Verify in a clone that holds the default branch alone, made with `git clone --single-branch <remote> check`: there `git fetch <path>/<experiment>.bundle <branch>:<branch>` must succeed, and `git rev-parse <branch>` must give the original tip. Attach the bundle to the ticket as one-off material, the way the `issue-tracker` skill describes, with the base's hash and that fetch command as the restore instructions. The file you created is its local copy, in place of the folder that skill names. Without a ticket it stays there for the user, and you report the path. A bundle holds commits only. Commit uncommitted inputs first, and name in the instructions whatever the prototype needs from outside Git, such as external services and large assets, or pack it beside the bundle.
 - **Disposable.** An attempt that was never presented, or that holds nothing a later reader would want, needs no archive.
 
 Retiring an integrated prototype ends here. Its branch, and any worktree it has, stay for whoever maintains the repository.

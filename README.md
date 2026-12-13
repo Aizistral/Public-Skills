@@ -31,7 +31,7 @@ The columns say what a partial install has to bring along:
 | `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-questionnaire` | Turns a decision you cannot answer into questions for someone else | any | none | |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
-| `prototype` | Builds a throwaway prototype to answer a design question, keeps every revision it showed and retires it when the question is answered | any | none | `issue-tracker` |
+| `prototype` | Builds a throwaway prototype to answer a design question, keeps every revision it showed and, when asked, archives it once the question is answered | any | none | `issue-tracker` |
 | `codebase-design` | Vocabulary for designing deep modules | any | none | |
 | `improve-codebase-architecture` | Finds deepening opportunities and reports them as HTML | any | none | `codebase-design`, `grilling`, `domain-modeling` |
 | `teach` | Teaches you a skill or concept inside a workspace | any | none | |
@@ -86,7 +86,7 @@ The columns say what a partial install has to bring along:
 ## What the skills keep on a machine
 
 - `~/.agents/research/` holds findings and other one-off material that had no ticket to go on or could not be attached to one, and the originals of files attached on a local markdown tracker. Nothing removes them: they are yours to read and delete.
-- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired ones that had no ticket to go on. Nothing retires a prototype by itself. Where your environment does not, ask an agent to retire it: it archives the prototype, proves the archive restores, and only then removes the original.
+- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired ones that stayed on the machine. Nothing retires a prototype by itself. Where your environment does not, ask an agent to retire it: it archives the prototype, proves the archive restores, and only then removes the original.
 - `~/.agents/review-reports/` holds the reports of `code-review`, kept the same way.
 
 ## Where the skills come from
