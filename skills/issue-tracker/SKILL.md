@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets, specs or wayfinder maps."
+description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets, specs or wayfinder maps, and before saving findings or notes that will not be maintained."
 ---
 
 # Issue tracker
@@ -51,12 +51,4 @@ These rules hold for every ticket you file and every comment you post, whichever
 
 ## One-off material
 
-**One-off material** is written once and never maintained: research findings, investigation notes, benchmark results, reference material someone supplied, an artifact that explains something. It goes with its ticket or stays on the machine, outside every checkout. What the project keeps current, such as its documentation and decision records, is the opposite case and belongs in version control.
-
-One-off material gets no branch, commit or worktree of its own, including when an upload fails.
-
-- **With a ticket.** Material produced for a ticket, or while working one, goes on that ticket, even when a different task will use it. Brief findings are a comment. Long, formatted or binary material is a comment that summarises it and links an **attachment**, made as the reference for the tracker describes.
-- **Without a ticket.** Answer in the conversation. When a file is needed, save it under `~/.agents/research/` and report its path. File no ticket to hold it.
-- **Verify before removing.** Fetch the attachment back through its link and compare it with the original; only then delete the original. When the file cannot be attached, or does not come back intact, keep it under `~/.agents/research/`, say in the comment that the full material is held locally, and report the gap and the path to the user.
-- **Visibility.** Post only what everyone who can read the ticket may see. Material more private than the tracker stays under `~/.agents/research/`, beside a comment that carries what can be shared. Another host, such as a paste service or a gist, serves only where the project's tracker document names it.
-- **What is kept.** The conclusions and the evidence they rest on. Raw logs, generated binaries and throwaway harnesses are kept only where a conclusion cannot be checked without them.
+Findings, notes and other material that is written once and never maintained go with their ticket or stay outside every checkout. Read [ONE_OFF_MATERIAL.md](ONE_OFF_MATERIAL.md) before saving or delivering any.
