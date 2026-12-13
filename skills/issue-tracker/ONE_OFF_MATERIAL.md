@@ -6,7 +6,7 @@ One-off material goes with its ticket or stays on the machine. It gets no branch
 
 ## Where it goes
 
-- **The local folder** is `~/.agents/research/<project>/`, outside every checkout. Drafts are written there, and so is everything below that stays local. A draft goes once the ticket holds its content in full.
+- **The local folder** is `~/.agents/research/<project>/`, outside every checkout. Material is written there first, as its **local copy**. A local copy goes once a comment on the ticket holds its content in full; an attached one goes by the rules under Attachments.
 - **With a ticket.** Material goes on the ticket it answers. Material with no ticket of its own that arose while working one goes on that one, even when a different task will use it. What a comment can hold is a comment. What it cannot hold, being over the tracker's limit, binary, or in a format the tracker does not render, is a comment that summarises it and links an **attachment**, made as the reference for the tracker describes.
 - **Without a ticket.** Answer in the conversation. A file that is needed stays in the local folder, and you report its path. File no ticket to hold it.
 
