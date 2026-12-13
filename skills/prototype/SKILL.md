@@ -29,7 +29,7 @@ A **revision** is a state of the prototype the user was shown.
 - **Commit every revision before presenting it.** The message says what the revision shows, what changed since the last one and why.
 - **Presented history only grows.** Changes arrive as new commits on top.
 - **A new direction starts a branch**: `git switch -c <direction> <revision>` from the revision it departs from, earlier ones included. The variant you leave stays on its own branch. Branch names and commit messages are all the bookkeeping there is.
-- **Report where it is** at every presentation, and on the ticket when there is one: the path or branch, the revision, and how to run it.
+- **Report where it is** at every presentation, and on the ticket when there is one: the path or branch, the revision, and how to run it. Where more than one direction is live, say how to show each, such as `git switch <direction>`.
 - **Waiting for feedback is active.** Everything stays in place until the question is answered.
 
 ## Rules that apply to both
