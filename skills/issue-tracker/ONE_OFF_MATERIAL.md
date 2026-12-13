@@ -12,7 +12,7 @@ One-off material goes with its ticket or stays on the machine. It gets no branch
 
 ## Attachments
 
-- **Verify before removing the local copy.** Fetch the attachment back through its link and compare hashes with the local copy. Only a match lets the local copy go.
+- **Verify before removing the local copy.** Fetch the attachment back through its link and compare hashes with the local copy. Only a match lets the local copy go. On the local markdown tracker it always stays, because the attached file there is deleted with its checkout.
 - **When a file cannot be attached or verified,** the local copy stays. Post what a comment can hold, say there that the rest is kept by whoever ran the work, and give the user the gap and the path. The path itself stays out of the comment.
 - **Visibility.** Post only what everyone who can read the ticket may see, and ask the user where that is unclear. Material more private than the tracker stays in the local folder, beside a comment that carries what can be shared.
 
