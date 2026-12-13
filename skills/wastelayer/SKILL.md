@@ -78,4 +78,4 @@ After those gates pass, push the integrated work and open one ready merge reques
 
 Additional or overriding delivery instructions may authorize final merging, Maven publication, or another endpoint. Complete that authorized endpoint without routine reconfirmation.
 
-Keep ticket checkouts available for corrections until their MRs are merged and their work is preserved remotely. Once the authorized endpoint is reached and the work is preserved, each checkout goes the way [checkouts](../checkouts/SKILL.md) assigns its owner.
+Keep ticket checkouts available for corrections until their MRs are merged and their work is preserved remotely. Once the authorized endpoint is reached and the work is preserved, each checkout is left in place or removed as [checkouts](../checkouts/SKILL.md) says of its owner.
