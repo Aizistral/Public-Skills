@@ -43,7 +43,8 @@ The columns say what a partial install has to bring along:
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
 | `implement` | Implements a spec or tickets, through review | any | none | `code-review`, `issue-tracker` |
-| `wastelayer` | Implements a spec and all its tickets as one unit, with an agent per ticket | any | none | `code-review`, `issue-tracker` |
+| `wastelayer` | Implements a spec and all its tickets as one unit, with an agent per ticket | any | none | `code-review`, `issue-tracker`, `checkouts` |
+| `checkouts` | Says where work on a repository happens: the checkout the agent has, an isolated one from the environment, or a worktree the agent makes | any | none | |
 | `tdd` | Test-driven development | any | none | `codebase-design`, `code-review` |
 | `skeleton` | Sketches an implementation in source before it is written | any | none | |
 | `copilot` | Makes bounded edits beside you, uncommitted and unreviewed | any | none | |

@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Wastelayer
 
-Coordinate end-to-end implementation of a well-defined spec and its tickets on an integration branch. Dispatch ready tickets concurrently in isolated worktrees; integrate serially and unlock dependents after prerequisites are integrated. Planning and ticket creation precede this workflow.
+Coordinate end-to-end implementation of a well-defined spec and its tickets on an integration branch. Dispatch ready tickets concurrently, each implementer in its own checkout; integrate serially and unlock dependents after prerequisites are integrated. Planning and ticket creation precede this workflow.
 
 ## Establish the implementation unit
 
 Read the spec, tickets, subsequent clarifications, and supplied prototypes or prewritten interfaces. Follow project instruction pointers to tracker and domain documents, resolving paths from the containing document. Reconcile requirements, contracts, dependencies, and the authorized delivery endpoint sufficiently to assign coherent work. Raise discovered contradictions; a fresh exhaustive specification audit is not an entry requirement.
 
-Record the original branch, pre-task HEAD, and existing edits. Keep that task base fixed through final review. Create the integration branch and working checkout. Use the available delegation mechanism for isolated ticket worktrees, each starting from a committed integration revision.
+Record the original branch, pre-task HEAD, and existing edits. Keep that task base fixed through final review. Create the integration branch in your own checkout. Follow [checkouts](../checkouts/SKILL.md) for when that checkout cannot serve and for the isolated checkout each concurrent implementer needs, each starting from a committed integration revision.
 
 Before parallel implementation, dispatch a compatibility aligner to assess ticket boundaries, shared interfaces, dependencies, and likely overlap. Establish ownership of shared work and communicate it to implementers.
 
@@ -20,7 +20,7 @@ Before parallel implementation, dispatch a compatibility aligner to assess ticke
 
 Start every agent with a fresh context window. Give each agent its task, applicable project instructions, requirements and decisions, working revision, authority, and expected result. Use context pointers for supporting material. Supply only the relevant instructions:
 
-- **Implementers:** assign code changes, validation, commits, ticket reviews and corrections. Supply [Wastelayer ticket completion](../code-review/references/WASTELAYER_TICKET_COMPLETION.md), a distinct review archive and ticket finding namespace, and the required delivery actions. Request the committed revision, validation evidence, review reports, choices, and remaining concerns.
+- **Implementers:** assign code changes, validation, commits, ticket reviews and corrections. Supply the checkout and branch each works in, [Wastelayer ticket completion](../code-review/references/WASTELAYER_TICKET_COMPLETION.md), a distinct review archive and ticket finding namespace, and the required delivery actions. Request the committed revision, validation evidence, review reports, choices, and remaining concerns.
 - **Aligners:** supply the candidate revision, integration revision, concurrent work, remaining tickets, and the compatibility checks and integration authority below. Request necessary corrections and their evidence; repository edits belong to implementers.
 - **Reviewers:** use the axis-specific briefs and references in [code-review](../code-review/SKILL.md), supplying the review scope, requirements, decisions, and finding dispositions. Specify that you resolve judgment calls within agreed requirements; user-reserved decisions remain pending until the user decides.
 
@@ -66,7 +66,7 @@ Arrange independent **Spec + Complexity**, then **Standards**, using [code-revie
 
 Use [reporting](../code-review/references/REPORTING.md)'s archives and findings accounting. Qualify combined finding identifiers by ticket. Distinguish coordinator-accepted tradeoffs, user-accepted tradeoffs, and pending user decisions, recording the deciding party and reasoning. Coordinator disposition within your authority satisfies the ordinary Complexity decision gate; retained concerns and tradeoffs still belong in the unresolved summary and final report.
 
-Complete the delivery authorized by the user's request and applicable guidance after required decisions, reviews, and validation are settled. Reconcile tracker completion, preserve evidence, and clean up temporary worktrees after their work is preserved. Retain recoverable work when blocked. Report the delivered revision and endpoint, validation limitations, remaining concerns, and accepted tradeoffs.
+Complete the delivery authorized by the user's request and applicable guidance after required decisions, reviews, and validation are settled. Reconcile tracker completion and preserve evidence. Retain recoverable work when blocked. Report the delivered revision and endpoint, validation limitations, remaining concerns, and accepted tradeoffs.
 
 ## Delivery defaults
 
@@ -78,4 +78,4 @@ After those gates pass, push the integrated work and open one ready merge reques
 
 Additional or overriding delivery instructions may authorize final merging, Maven publication, or another endpoint. Complete that authorized endpoint without routine reconfirmation.
 
-Use temporary dedicated worktrees for the integration branch and ticket branches. Keep ticket worktrees available for corrections until their MRs are merged and work is preserved remotely. Clean up the integration worktree after the authorized endpoint is reached and its work is preserved.
+Keep ticket checkouts available for corrections until their MRs are merged and their work is preserved remotely. Once the authorized endpoint is reached and the work is preserved, each checkout goes the way [checkouts](../checkouts/SKILL.md) assigns its owner.
