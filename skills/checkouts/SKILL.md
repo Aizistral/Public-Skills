@@ -5,11 +5,11 @@ description: When work on a repository needs a checkout of its own, and who prov
 
 # Checkouts
 
-A **checkout** is one working tree of a repository: the main clone or a worktree. A branch is not a checkout. Work that needs a branch of its own, such as an integration branch, creates that branch in the checkout it has, once that checkout has passed the test below.
+A **checkout** is one working tree of a repository: the main clone or a worktree. A branch is not a checkout. Work that needs a branch of its own, such as an integration branch, creates that branch in the checkout it has, unless that checkout itself needs isolating.
 
 ## Work where you were started
 
-The user, the environment or the agent that dispatched you chose your checkout before you began: the one your brief names, or else the one you were started in. Work there. A checkout prepared for your task is already **isolated**: a child given its own checkout works in it, and so does a coordinator started in a fresh worktree. Start the task's branch from the base the task names, and from the checked-out revision when it names none.
+The user, the environment or the agent that dispatched you chose your checkout before you began: the one you were started in, unless your brief names a worktree made for you. Work there. A checkout prepared for your task is already **isolated**: a child given its own checkout works in it, and so does a coordinator started in a fresh worktree. Start the task's branch from the base the task names, and from the checked-out revision when it names none.
 
 Work that writes nothing into the repository needs no checkout of its own: research and review read the code where it is. An artifact that stands apart from the project is written outside the working tree.
 
@@ -25,9 +25,9 @@ Edits that are not yours stay exactly as you found them. Isolation is what repla
 
 ## Getting an isolated checkout
 
-The agent that sees the need gets the checkout: for itself, or for a child before dispatching it, naming the checkout and branch in the child's brief. For each checkout needed, take the first of these that is open:
+The agent that sees the need gets the checkout: for itself, or for a child before dispatching it. A child the environment places works where it starts; a worktree you made for a child is named by path in its brief. For each checkout needed, take the first of these that is open:
 
-1. **Ask the environment.** Use what it offers for this checkout: a delegation mechanism that starts a child in a separate checkout, or a way to move your own work into a new worktree. Name the base revision and confirm that the checkout starts from it; an environment that builds from the remote needs the base pushed first. The environment owns a checkout it made, and its setup should have prepared it. Where the first build or test there fails on a missing prerequisite, supply it as in step 2.
+1. **Ask the environment.** Use what it offers for this checkout: a delegation mechanism that starts a child in a separate checkout, or a way to move your own work into a new worktree. Name the base revision and confirm that the checkout starts from it; an environment that creates checkouts from the remote needs the base pushed, which is open only where the task may push. The environment owns a checkout it made, and its setup should have prepared it. Where the first build or test there fails on a missing prerequisite, supply it as in step 2.
 2. **Make a worktree yourself** when the environment offers nothing for this checkout, as in a plain terminal, and neither the project nor the user rules it out. Run `git worktree add -b <branch> <path> <base>`, or `git worktree add --detach <path> <revision>` to only run a revision. Put it in the folder the project names or ignores for worktrees, and otherwise in a sibling folder outside the main working tree. Nothing prepares this worktree for you, so give it what the work needs:
    - what the project guide says a fresh checkout lacks;
    - dependencies and submodules;
@@ -39,6 +39,6 @@ The agent that sees the need gets the checkout: for itself, or for a child befor
 
 ## Who owns a checkout
 
-Whoever made a checkout decides when it goes. One the environment or the user made is theirs: leave it in place when your work ends, and report the branch you leave it on.
+A checkout belongs to whoever made it. One the environment or the user made is theirs: leave it in place when your work ends, and report the branch you leave it on.
 
 A worktree you made is yours to account for. Report its path, its branch and anything that exists only there. It stays while its work is active, which includes a result the user will review or run there. It can go once its work is **preserved**, meaning committed on a branch that outlives the worktree and pushed wherever the task pushes, and nothing else uses it. `git worktree remove` deletes ignored files without warning, so read `git status --ignored` first and copy out what exists nowhere else.

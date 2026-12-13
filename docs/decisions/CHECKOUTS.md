@@ -2,7 +2,7 @@
 
 ## The environment's checkout comes first
 
-A skill says when work needs isolation and does not assume who provides it. An agent works in the checkout it was started in, asks the environment for another when the work needs one, and makes a worktree itself only where the environment offers none.
+A skill says when work needs isolation and does not assume who provides it. An agent works in the checkout it was given, asks the environment for another when the work needs one, and makes a worktree itself only where the environment offers none.
 
 An environment that makes checkouts can prepare them, bringing the files Git does not track, and knows when to remove them. A worktree an agent makes by hand has neither, which is why it is the fallback, and why the agent that makes one prepares it and reports it.
 
