@@ -6,7 +6,6 @@ Public Skills publishes agent skills for Claude Code and Codex: an engineering w
 
 - `skills/<name>/` is one skill: its `SKILL.md`, any reference files and scripts it points to, `SETUP.md` when a machine needs more than the folder, and `agents/openai.yaml` with the name and description Codex shows.
 - `docs/decisions/` holds the decision records about how the skills work together.
-- `.worktrees/` is where a worktree of this repository goes.
 - [README.md](README.md) is the catalogue of skills, where each skill came from and the rules for maintaining them.
 
 ## Changing a skill

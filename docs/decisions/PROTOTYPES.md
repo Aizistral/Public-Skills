@@ -26,6 +26,6 @@ A prototype waiting for feedback is active, and its author's turn usually ends b
 
 Requiring every author to clean up at the end of its task was rejected: it either destroys a prototype that is still being judged or never runs. Nothing expires by itself, so a user without automated maintenance retires a prototype by asking an agent to.
 
-## Worktree, local branch and remote branch are retired separately
+## Retiring an integrated prototype removes nothing
 
-Each has its own test, stated in the `checkouts` skill, because each can be the last place a piece of work lives. Work that is active, shared, made by a person or not yet preserved stays, and a failed publication or restore leaves the originals in place.
+Retirement of an integrated prototype ends once what is worth keeping is preserved and verified. Its branch and any worktree are left to whoever maintains the repository, as any other branch is: nothing about removing them is particular to a prototype. A standalone prototype differs because its repository exists only for the prototype, so the same job removes that folder after the archive is verified.

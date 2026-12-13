@@ -1,3 +1,0 @@
-interface:
-  display_name: "Checkouts"
-  short_description: "Decide where work on a repository happens"

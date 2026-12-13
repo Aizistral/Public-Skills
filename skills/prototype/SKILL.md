@@ -20,7 +20,7 @@ The two building branches produce very different artifacts, so getting this wron
 ## Where it lives
 
 - **Standalone**: the prototype runs without the project's code, as a logic demo does. It gets a local Git repository of its own at `~/.agents/prototypes/<project>/<experiment>/`, where `<project>` is the name of the project's repository and `<experiment>` names the question. Each experiment has its own repository, and it stays local.
-- **Integrated**: the prototype needs the codebase around it, as variants on a real route do. It lives on an ordinary branch of the project, named so that it reads as a prototype, such as `prototype/<experiment>`, in the checkout the `checkouts` skill gives you. Push it as you would any development branch, where the task may push.
+- **Integrated**: the prototype needs the codebase around it, as variants on a real route do. It lives on an ordinary branch of the project, named so that it reads as a prototype, such as `prototype/<experiment>`. Push it as you would any development branch, where the task may push.
 
 ## Revisions
 
