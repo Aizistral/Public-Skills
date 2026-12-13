@@ -30,7 +30,7 @@ The columns say what a partial install has to bring along:
 | `to-spec` | Turns the conversation into a spec on the tracker | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-questionnaire` | Turns a decision you cannot answer into questions for someone else | any | none | |
-| `research` | Investigates a question against primary sources, into a Markdown file | any | none | |
+| `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
 | `prototype` | Builds a throwaway prototype to answer a design question | any | none | |
 | `codebase-design` | Vocabulary for designing deep modules | any | none | |
 | `improve-codebase-architecture` | Finds deepening opportunities and reports them as HTML | any | none | `codebase-design`, `grilling`, `domain-modeling` |
@@ -84,13 +84,18 @@ The columns say what a partial install has to bring along:
 | `t3-attachment-recovery` | Recovers a thread's attachments from local storage | T3 Code | [required](skills/t3-attachment-recovery/SETUP.md) | |
 | `t3-release-review` | Weighs a T3 Code release against your installed version and history | T3 Code | none | |
 
+## What the skills keep on a machine
+
+- `~/.agents/research/` holds findings that had no ticket to go on, or could not be attached to one. Nothing removes them: they are yours to read and delete.
+
 ## Where the skills come from
 
 | Skills | Origin |
 | --- | --- |
-| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `research`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills, the paths of project documents and how they name other skills |
+| `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills, the paths of project documents and how they name other skills |
 | `code-review`, `handoff`, `implement`, `prototype`, `setup-agent-docs`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `setup-agent-docs` is its `setup-matt-pocock-skills`; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
 | `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs |
+| `research` | A fork of the skill from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): findings go on the ticket they serve or stay outside the checkout, where upstream saves them in the repository. `wayfinder` delivers research the same way, where upstream pushes a branch |
 | Every other skill | Written here |
 
 The forks came from the private repositories they were developed in, without their history. Upstream's `ask-matt` is left out on purpose.
