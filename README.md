@@ -31,7 +31,7 @@ The columns say what a partial install has to bring along:
 | `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-questionnaire` | Turns a decision you cannot answer into questions for someone else | any | none | |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
-| `prototype` | Builds a throwaway prototype to answer a design question, keeps every revision it showed and, when asked, archives it once the question is answered | any | none | `issue-tracker` |
+| `prototype` | Builds a throwaway prototype to answer a design question, keeps every revision it showed and, when asked, retires it once the question is answered | any | none | `issue-tracker` |
 | `codebase-design` | Vocabulary for designing deep modules | any | none | |
 | `improve-codebase-architecture` | Finds deepening opportunities and reports them as HTML | any | none | `codebase-design`, `grilling`, `domain-modeling` |
 | `teach` | Teaches you a skill or concept inside a workspace | any | none | |
@@ -86,8 +86,8 @@ The columns say what a partial install has to bring along:
 ## What the skills keep on a machine
 
 - `~/.agents/research/` holds findings and other one-off material that had no ticket to go on or could not be attached to one, and the originals of files attached on a local markdown tracker. Nothing removes them: they are yours to read and delete.
-- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired ones that stayed on the machine. Nothing retires a prototype by itself. Where your environment does not, ask an agent to retire it: it archives the prototype, proves the archive restores, and only then removes the original.
 - `~/.agents/review-reports/` holds the reports of `code-review`, kept the same way.
+- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired prototypes that stayed on the machine. Nothing retires a prototype by itself: your environment may, and otherwise you ask an agent to. Retiring archives what is worth keeping and proves the archive restores; only then is a standalone prototype's repository removed.
 
 ## Where the skills come from
 
@@ -95,7 +95,7 @@ The columns say what a partial install has to bring along:
 | --- | --- |
 | `codebase-design`, `diagnosing-bugs`, `grill-me`, `grill-with-docs`, `grilling`, `pr`, `retro`, `tdd`, `teach`, `to-questionnaire`, `to-spec`, `to-tickets`, `triage`, `wait-what`, `wizard` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They differ from upstream only in the names of skills, the paths of project documents and how they name other skills |
 | `code-review`, `handoff`, `implement`, `prototype`, `setup-agent-docs`, `wastelayer`, `writing-for-agents` | Forks of skills from the same repository, taken at revision `3cca18b368ae95cdbdebbff572ccafa662551015` and compared with the refresh revision since; `setup-agent-docs` is its `setup-matt-pocock-skills`; `wastelayer` began as its `implement-spec` at revision `4588b32ecab9ecc9fc8cc6b6c5e7d675b6004b0d` |
-| `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs. `wayfinder` also delivers research on its ticket, where upstream pushes a branch |
+| `domain-modeling`, `improve-codebase-architecture`, `wayfinder` | Forks of skills from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): decisions are kept as one living record per subject under `docs/decisions/`, where upstream keeps numbered ADRs. `wayfinder` also delivers research on its ticket, where upstream pushes a branch, and records on the ticket where a prototype lives, where upstream links it as an asset |
 | `research` | A fork of the skill from the same repository, taken at revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2): findings go on the ticket they serve or stay outside the checkout, where upstream saves them in the repository |
 | Every other skill | Written here |
 

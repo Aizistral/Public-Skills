@@ -13,7 +13,7 @@ Identify which question is being answered, using the user's prompt, the surround
 
 - **"Does this logic / state model feel right?"** → [LOGIC.md](LOGIC.md). Build a single shareable HTML file (free-play buttons plus tabbed guided walkthroughs) that pushes the state machine through cases that are hard to reason about on paper, and that a non-developer can drive.
 - **"What should this look like?"** → [UI.md](UI.md). Choose the prototype shape for the target UI and explore visual variations.
-- **The question is answered and the prototype is to be retired** → [RETIREMENT.md](RETIREMENT.md), alone.
+- **The question is answered and the prototype is to be retired** → [RETIREMENT.md](RETIREMENT.md) only; LOGIC.md and UI.md are for building.
 
 The two building branches produce very different artifacts, so getting this wrong wastes the whole prototype. If the question is genuinely ambiguous and the user isn't reachable, default to whichever branch better matches the surrounding code (a backend module → logic; a page or component → UI) and state the assumption at the top of the prototype.
 

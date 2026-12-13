@@ -12,7 +12,7 @@ Text within the tracker's comment limit is posted as a comment, however long. An
 
 ## Ticketless files live outside every checkout
 
-The local file goes under `~/.agents/research/`. An ignored folder inside the checkout was rejected: an ignored file is one `git add -f` or one changed ignore rule away from a commit, and it is deleted with a worktree that is removed.
+The local file goes under `~/.agents/research/`; a retired prototype's archive is the one exception, kept with the prototypes as [Prototypes](PROTOTYPES.md) records. An ignored folder inside the checkout was rejected: an ignored file is one `git add -f` or one changed ignore rule away from a commit, and it is deleted with a worktree that is removed.
 
 ## A failed upload keeps the file local
 

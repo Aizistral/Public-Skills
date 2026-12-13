@@ -20,6 +20,8 @@ A prototype that needs the codebase lives on a normal development branch, pushed
 
 While a prototype is in use, its repository is the record. The ZIP with its `history.bundle`, or the incremental bundle of an integrated prototype, is built once, when the prototype is retired, and is restored in a fresh place before anything is removed. Bundling at every revision was rejected: it produces copies that are stale by the next revision and that nobody verifies.
 
+An archive is delivered as one-off material, but its local copy stays in `~/.agents/prototypes/<project>/`, beside where the prototype was, rather than in the folder for other one-off material: a user looking for a retired prototype looks where it lived.
+
 ## Retirement does not depend on the author's last turn
 
 A prototype waiting for feedback is active, and its author's turn usually ends before the feedback arrives. So the author reports where the prototype is, and retiring it is a separate job: for the author when asked, for the environment, or for a later maintainer.

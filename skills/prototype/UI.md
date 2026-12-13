@@ -97,7 +97,7 @@ Commit the revision, then surface the URL (and the `?variant=` keys). The user w
 
 ### 6. Capture the answer and clean up
 
-Once a variant has won, capture the answer (which variant and why), then capture the prototype the way the [SKILL](SKILL.md) describes. Fold the winner into the real code in new commits on the prototype's branch, which is where the implementation continues:
+Once a variant has won, capture the answer (which variant and why) as rule 6 of the [SKILL](SKILL.md) says. Fold the winner into the real code in new commits on the prototype's branch, which is where the implementation continues:
 
 - **Sub-shape A**: fold the winner into the existing page; remove the losing variants and the switcher.
 - **Sub-shape B**: promote the winning variant to a real route; remove the throwaway route and the switcher.
