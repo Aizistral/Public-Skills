@@ -1,6 +1,6 @@
 ---
 name: checkouts
-description: When work on a repository needs a checkout of its own, and who provides it. Use before creating a worktree, before agents write to one repository in parallel, and when a task would switch branches over someone else's uncommitted edits.
+description: When work on a repository needs a checkout of its own, who provides it and when it can go. Use before creating or removing a worktree, before deleting a branch that held finished work, before agents write to one repository in parallel, and when a task would switch branches over someone else's uncommitted edits.
 ---
 
 # Checkouts
@@ -41,4 +41,14 @@ The agent that sees the need gets the checkout: for itself, or for a child befor
 
 A checkout belongs to whoever made it. One the environment, the user or your dispatcher made is theirs: leave it in place when your work ends, and report the branch you leave it on.
 
-A worktree you made is yours to account for. Report its path, its branch and anything that exists only there. It stays while its work is active, which includes a result the user will review or run there. It can go once its work is **preserved**, meaning committed on a branch that outlives the worktree and pushed wherever the task pushes, and nothing else uses it. `git worktree remove` deletes ignored files without warning, so read `git status --ignored` first and copy out what exists nowhere else.
+A worktree you made is yours to account for. Report its path, its branch and anything that exists only there, so that you, the environment or a later maintainer can retire it.
+
+## Retiring a worktree and its branches
+
+Work is **preserved** when it is committed and reachable from something that stays: a branch that outlives the worktree, pushed wherever the task pushes, or an archive that was restored once to prove it. The worktree, its local branch and its remote branch are three resources, and each goes by its own test:
+
+- **Worktree**: nothing in it is the only copy. `git worktree remove` deletes ignored files without warning, so read `git status --ignored` first and copy out what exists nowhere else.
+- **Local branch**: its tip is preserved.
+- **Remote branch**: it is merged or preserved elsewhere, no open pull or merge request carries it, and an agent pushed it for this work.
+
+All three stay while any of these holds: the work is **active**, which includes a result waiting for review or feedback; it is **shared**, holding someone else's commits or carrying something built on it; a **person** made it; or it holds **unique** work that could not be preserved. When publishing or restoring fails, the originals stay and you report it.

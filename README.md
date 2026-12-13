@@ -31,7 +31,7 @@ The columns say what a partial install has to bring along:
 | `to-tickets` | Breaks a plan or spec into tickets with blocking links | any | none | `issue-tracker`, `setup-agent-docs` |
 | `to-questionnaire` | Turns a decision you cannot answer into questions for someone else | any | none | |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
-| `prototype` | Builds a throwaway prototype to answer a design question | any | none | |
+| `prototype` | Builds a throwaway prototype to answer a design question, keeps every revision it showed and retires it when the question is answered | any | none | `checkouts`, `issue-tracker` |
 | `codebase-design` | Vocabulary for designing deep modules | any | none | |
 | `improve-codebase-architecture` | Finds deepening opportunities and reports them as HTML | any | none | `codebase-design`, `grilling`, `domain-modeling` |
 | `teach` | Teaches you a skill or concept inside a workspace | any | none | |
@@ -44,7 +44,7 @@ The columns say what a partial install has to bring along:
 | --- | --- | --- | --- | --- |
 | `implement` | Implements a spec or tickets, through review | any | none | `code-review`, `issue-tracker` |
 | `wastelayer` | Implements a spec and all its tickets as one unit, with an agent per ticket | any | none | `code-review`, `issue-tracker`, `checkouts` |
-| `checkouts` | Says where work on a repository happens: the checkout the agent has, an isolated one from the environment, or a worktree the agent makes | any | none | |
+| `checkouts` | Says where work on a repository happens, who provides an isolated checkout, and when a worktree and its branches can go | any | none | |
 | `tdd` | Test-driven development | any | none | `codebase-design`, `code-review` |
 | `skeleton` | Sketches an implementation in source before it is written | any | none | |
 | `copilot` | Makes bounded edits beside you, uncommitted and unreviewed | any | none | |
@@ -87,6 +87,7 @@ The columns say what a partial install has to bring along:
 ## What the skills keep on a machine
 
 - `~/.agents/research/` holds findings and other one-off material that had no ticket to go on or could not be attached to one, and the originals of files attached on a local markdown tracker. Nothing removes them: they are yours to read and delete.
+- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired ones that had no ticket to go on. Nothing retires a prototype by itself. Where your environment does not, ask an agent to retire it: it archives the prototype, proves the archive restores, and only then removes the original.
 - `~/.agents/review-reports/` holds the reports of `code-review`, kept the same way.
 
 ## Where the skills come from
