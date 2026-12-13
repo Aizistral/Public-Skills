@@ -86,7 +86,7 @@ The columns say what a partial install has to bring along:
 
 ## What the skills keep on a machine
 
-- `~/.agents/research/` holds findings that had no ticket to go on, or could not be attached to one. Nothing removes them: they are yours to read and delete.
+- `~/.agents/research/` holds findings and other one-off material that had no ticket to go on or could not be attached to one, and the originals of files attached on a local markdown tracker. Nothing removes them: they are yours to read and delete.
 - `~/.agents/review-reports/` holds the reports of `code-review`, kept the same way.
 
 ## Where the skills come from

@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets, specs or wayfinder maps, and before saving findings or notes that will not be maintained."
+description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets, specs or wayfinder maps, and before saving findings or other one-off material."
 ---
 
 # Issue tracker
@@ -27,7 +27,7 @@ For any other tracker, the project's document describes the workflow in prose; f
 
 When the tracker's command is missing or not signed in, tell the user, and point them to [SETUP.md](SETUP.md).
 
-When a skill says "publish to the issue tracker", file an issue there under **Filing and commenting** below. When a skill says "fetch the relevant ticket", read that issue with its comments. When a skill delivers findings or another record of a moment, follow **One-off material** below.
+When a skill says "publish to the issue tracker", file an issue there under **Filing and commenting** below. When a skill says "fetch the relevant ticket", read that issue with its comments.
 
 ## Labels
 
@@ -51,4 +51,4 @@ These rules hold for every ticket you file and every comment you post, whichever
 
 ## One-off material
 
-Findings, notes and other material that is written once and never maintained go with their ticket or stay outside every checkout. Read [ONE_OFF_MATERIAL.md](ONE_OFF_MATERIAL.md) before saving or delivering any.
+**One-off material**, meaning findings, notes and anything else written once and never maintained, goes with its ticket or stays outside every checkout. Read [ONE_OFF_MATERIAL.md](ONE_OFF_MATERIAL.md) before saving or delivering any.

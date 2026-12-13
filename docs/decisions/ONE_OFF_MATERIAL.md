@@ -6,6 +6,10 @@ Material that is written once and never maintained, such as research findings, i
 
 A file checked into the repository creates a duty to keep it current that nobody will meet, and it grows the area every later agent searches while it goes stale. Keeping it on a branch of its own was rejected as well: the list of branches should hold what matters now, and deleting the branch erases the findings. Filing a ticket only to hold ticketless findings was rejected because it turns the tracker into storage.
 
+## What a comment can hold is a comment
+
+Text within the tracker's comment limit is posted as a comment, however long. An attachment is for what a comment cannot hold: text over the limit, binary files, and formats the tracker does not render. Attaching every long report was rejected: an attachment takes an upload, a download and a comparison, and where the tracker attaches files only through a browser it would leave readable findings held locally. The local markdown tracker is the exception, because its comments are text in a committed file: there, anything beyond about a screen is an attachment.
+
 ## Ticketless files live outside every checkout
 
 The local file goes under `~/.agents/research/`. An ignored folder inside the checkout was rejected: an ignored file is one `git add -f` or one changed ignore rule away from a commit, and it is deleted with a worktree that is removed.
@@ -20,4 +24,4 @@ An original is deleted only after the attachment has been fetched back and compa
 
 The rule is stated once, in a reference file of the `issue-tracker` skill, for every kind of one-off material, and `research` and `wayfinder` point to it. Stating it in `research` alone was rejected: the mechanics of attaching differ by tracker and already live in `issue-tracker`, and the next skill that produces such material would restate the rule.
 
-On the local markdown tracker, whose tickets are files in the repository, an attachment is an untracked file beside the ticket, in the main checkout. This is the one place where one-off material sits inside a checkout: a relative link from the ticket has to reach it. The price is the one named above for ignored files, accepted here and stated in the tracker reference. The ticket file is tracked like any ticket; the attachment is not, for the reason this record starts with.
+On the local markdown tracker, whose tickets are files in the repository, an attachment is an untracked file beside the ticket. This is the one place where one-off material sits inside a checkout: a relative link from the ticket has to reach it. Because such a file is deleted with its checkout, it is only a copy, and the file outside the checkout stays. The ticket file is tracked like any ticket; the attachment is not, for the reason this record starts with.
