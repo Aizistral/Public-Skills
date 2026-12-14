@@ -27,8 +27,6 @@ For any other tracker, the project's document describes the workflow in prose; f
 
 When the tracker's command is missing or not signed in, tell the user, and point them to [SETUP.md](SETUP.md).
 
-When a skill says "publish to the issue tracker", file an issue there under **Filing and commenting** below. When a skill says "fetch the relevant ticket", read that issue with its comments.
-
 ## Labels
 
 Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human` and `wontfix`, and of two category roles: `bug` and `enhancement`. Where a skill names a role, apply the label the project's label table maps to it; a row with a Role entry is the project's own label standing in for that role. A role with no mapping takes its own name as its label.
@@ -38,14 +36,8 @@ Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agen
 These rules hold for every ticket you file and every comment you post, whichever skill or request leads to it. The reference for the tracker gives the operation each rule needs.
 
 - **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request, one search per set of terms. Where such a ticket exists, comment on it instead of filing a duplicate.
-- **State.** A new ticket's triage state is the first of these that applies:
-  1. the state the user names;
-  2. the labelling rule of the skill doing the filing, including a rule that gives the ticket no triage label at all;
-  3. the convention in the project's tracker document;
-  4. the `needs-triage` role.
-
-  The state is a role: apply its label as **Labels** above maps it.
-- **Category.** When the state did not come from the filing skill's rule (step 2), add the `bug` or `enhancement` role if the ticket plainly is one; otherwise leave the category to triage.
+- **State.** Use the triage state the user requests. Otherwise follow the project's tracker convention, defaulting to `needs-triage`. Apply the corresponding label as described under **Labels**.
+- **Category.** Where the tracker records categories, add the `bug` or `enhancement` role if the ticket plainly fits one. Otherwise leave the category to triage.
 - **Missing label.** When the tracker lacks a label the ticket should carry, create it, then apply it. When the project's label table gives the label a meaning, that meaning is its description.
 - **Comments on ready tickets.** When a comment changes the scope of a ticket in the `ready-for-agent` or `ready-for-human` role, the label stays, and your reply to the user says the ticket may need triage again.
 

@@ -11,9 +11,15 @@ A usable local path in MCP output is enough to open the original file directly. 
 
 ## Missing attachment information
 
-On the thread's host, list files directly under `~/.t3/userdata/attachments/` (or the active T3 data directory's `attachments/`). For the filename prefix only, replace each `:` in the thread ID with `-` and append a final `-`. For example, `mcp:launch:abc` becomes `mcp-launch-abc-`. Match this prefix literally. Treat the results as candidates until verified.
+On the thread's host, list files directly under `~/.t3/userdata/attachments/` (or the active T3 data directory's `attachments/`). Derive the filename prefix from the thread ID using [T3 Code's storage rule](https://github.com/pingdotgg/t3code/blob/v0.1.16/apps/server/src/attachmentStore.ts) (`toSafeThreadAttachmentSegment`).
 
-Use a sole match directly only when independent evidence ties it to the request. Check any known attachment ID, type, size and expected content. For example, inspect the only image when the user asks for the sole screenshot of a specific dialog. A unique filename alone cannot identify a particular message. Never choose by timestamp or directory order.
+1. Trim whitespace and lowercase the ID. Replace runs outside `[a-z0-9_-]` with a hyphen and collapse repeated hyphens.
+2. Strip leading and trailing hyphens and underscores. Take the first 80 characters, then strip trailing hyphens and underscores again.
+3. If empty, use the helper. Otherwise append a hyphen and match this prefix literally. For example, `mcp:launch:abc` becomes `mcp-launch-abc-`.
+
+Sibling threads can share a prefix after truncation. For truncated or known shared prefixes, verify the original thread with the helper even if only one file matches.
+
+Otherwise use a sole match directly only when independent evidence ties it to the request. Check any known attachment ID, type, size and expected content. For example, inspect the only image when the user asks for the sole screenshot of a specific dialog. A unique filename alone cannot identify a particular message. Never choose by timestamp or directory order.
 
 For zero or multiple candidates, a mismatch or uncertain identity, run the bundled Python helper before selecting a file:
 
