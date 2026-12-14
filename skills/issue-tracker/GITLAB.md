@@ -4,7 +4,7 @@ For a project whose issues and specs live as GitLab issues. Use the [`glab`](htt
 
 ## Conventions
 
-- **Blocking**: GitLab's **native blocking link**, the canonical, UI-visible representation. Add it with the `/blocked_by #<n>` quick action, posted as a note (`glab issue note <child> --message "/blocked_by #<blocker>"`). Native blocking links are a Premium/Ultimate feature; on the free tier (or where unavailable) fall back to a `Blocked by: #<n>, #<n>` line at the top of the description. Check `glab api projects/:id/issues/<issue-iid>/links` for open issues with link type `blocked_by`, or inspect each ticket listed in the fallback line. A ticket is unblocked when every blocker is closed.
+- **Blocking**: GitLab's **native blocking link**, the canonical, UI-visible representation. Add it with the `/blocked_by #<n>` quick action, posted as a note (`glab issue note <child> --message "/blocked_by #<blocker>"`). Native blocking links are a Premium/Ultimate feature; on the free tier (or where unavailable) fall back to a `Blocked by: #<n>, #<n>` line at the top of the description. Check `glab api projects/:id/issues/<issue-iid>/links` for links with `link_type` equal to `is_blocked_by` and `state` equal to `opened`, or inspect each ticket listed in the fallback line. A ticket is unblocked when every blocker is closed.
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.
 - **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.
 - **List issues**: `glab issue list -O json` with appropriate `--label` filters.
