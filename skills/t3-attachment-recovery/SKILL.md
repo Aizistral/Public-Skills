@@ -11,7 +11,11 @@ A usable local path in MCP output is enough to open the original file directly. 
 
 ## Missing attachment information
 
-When MCP does not supply enough information, run the bundled Python helper against local T3 storage:
+On the thread's host, list files directly under `~/.t3/userdata/attachments/` (or the active T3 data directory's `attachments/`). Match the literal prefix `<exact-thread-id>-` including the separator. Keep prefixes such as `mcp:` intact. A match identifies a thread, not a message.
+
+Use a sole match directly only when independent evidence ties it to the request. Check any known attachment ID, type, size and expected content. For example, inspect the only image when the user asks for the sole screenshot of a specific dialog. A unique filename alone cannot identify a particular message. Never choose by timestamp or directory order.
+
+For zero or multiple candidates, a mismatch or uncertain identity, run the bundled Python helper before selecting a file:
 
 ```powershell
 python "$env:USERPROFILE/.agents/skills/t3-attachment-recovery/scripts/find_attachments.py" --thread-id '<exact-thread-id>'
@@ -27,6 +31,6 @@ For a different T3 data directory, supply `--db '<absolute-database-path>'`; att
 
 ## Retrieve and verify
 
-Match the returned message ID, filename, context ID, and attachment ID to the request. The helper lists exact storage-ID filename candidates; it reports ambiguity rather than choosing among multiple files. Resolve ambiguity with available metadata before opening a candidate. Missing files mean metadata was recovered but original content remains unavailable.
+When using the helper, match the returned message ID, filename, context ID, and attachment ID to the request. The helper lists exact storage-ID filename candidates; it reports ambiguity rather than choosing among multiple files. Resolve ambiguity with available metadata before opening a candidate. Missing files mean metadata was recovered but original content remains unavailable.
 
 Open the matched original with an appropriate reader; inspect images using an image-viewing tool. Keep originals intact. Report whether you recovered metadata, read the original file, or relied on recorded output, and identify any requested attachments still missing. Continue the user's task once the necessary attachments are available.

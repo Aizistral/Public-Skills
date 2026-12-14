@@ -22,6 +22,6 @@ An original is deleted only after the attachment has been fetched back and compa
 
 ## One rule, in `issue-tracker`
 
-The rule is stated once, in a reference file of the `issue-tracker` skill, for every kind of one-off material, and `research` and `wayfinder` point to it. Stating it in `research` alone was rejected: the mechanics of attaching differ by tracker and already live in `issue-tracker`, and the next skill that produces such material would restate the rule.
+The rule is stated once, in a reference file of the `issue-tracker` skill, for every kind of one-off material, and `research` points to it. Stating it in `research` alone was rejected: the mechanics of attaching differ by tracker and already live in `issue-tracker`, and the next skill that produces such material would restate the rule.
 
 On the local markdown tracker, whose tickets are files in the repository, an attachment is an untracked file beside the ticket. This is the one place where one-off material sits inside a checkout: a relative link from the ticket has to reach it. Because such a file is deleted with its checkout, it is only a copy, and the file outside the checkout stays. The ticket file is tracked like any ticket; the attachment is not, for the reason this record starts with.

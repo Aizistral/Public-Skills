@@ -1,6 +1,6 @@
 ---
 name: issue-tracker
-description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets, specs or wayfinder maps, and before saving findings or other one-off material."
+description: "Operate a project's issue tracker: GitHub, GitLab or local markdown. Use before reading, filing, commenting on, attaching files to, labelling, linking or closing issues, tickets or specs, and before saving findings or other one-off material."
 ---
 
 # Issue tracker
@@ -37,7 +37,7 @@ Skills speak of five triage roles: `needs-triage`, `needs-info`, `ready-for-agen
 
 These rules hold for every ticket you file and every comment you post, whichever skill or request leads to it. The reference for the tracker gives the operation each rule needs.
 
-- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request, one search per set of terms. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan, spec or map it drafted with the user are filed as planned.
+- **Search first.** Before filing a ticket that records a request, a report or an idea, search the open tickets for one on the same subject. Search by concept: the terms the project uses for the subject, and its synonyms, beyond the words of the request, one search per set of terms. Where such a ticket exists, comment on it instead of filing a duplicate. Tickets a skill publishes from a plan or spec it drafted with the user are filed as planned.
 - **State.** A new ticket's triage state is the first of these that applies:
   1. the state the user names;
   2. the labelling rule of the skill doing the filing, including a rule that gives the ticket no triage label at all;

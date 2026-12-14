@@ -4,6 +4,8 @@ For a project whose issues and specs live as markdown files in `.scratch/`.
 
 ## Conventions
 
+- To claim a ticket, set `Status: claimed`. To resolve it, record the outcome in the comments and set `Status: resolved`.
+- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
 - One feature per directory: `.scratch/<feature-slug>/`
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
@@ -11,7 +13,7 @@ For a project whose issues and specs live as markdown files in `.scratch/`.
 - Comments and conversation history append to the bottom of the file under a `## Comments` heading
 - A comment that delivers one-off material holds up to about a screen of text. A ticket file is committed, so longer material is an attachment.
 - An attachment is a file at `.scratch/<feature-slug>/attachments/<name>`, linked from the ticket by a relative path such as `../attachments/<name>`. It stays untracked while the ticket file is committed the way the project commits its tickets: where Git offers the file for commit, add `.scratch/*/attachments/` to the file that `git rev-parse --git-path info/exclude` names. This file is what the link reaches. The local copy that [One-off material](ONE_OFF_MATERIAL.md) describes stays, under the same name, and the comment says that whoever ran the work keeps it.
-- To search for an existing issue, grep every Markdown file under `.scratch/` (specs, maps and issue files) for the subject's terms and pass over files whose `Status:` shows them closed, such as `resolved` or `wontfix`.
+- To search for an existing issue, grep every Markdown file under `.scratch/` (specs and issue files) for the subject's terms and pass over files whose `Status:` shows them closed, such as `resolved` or `wontfix`.
 
 ## When a skill says "publish to the issue tracker"
 
@@ -20,14 +22,3 @@ Create a new file under `.scratch/<feature-slug>/` (creating the directory if ne
 ## When a skill says "fetch the relevant ticket"
 
 Read the file at the referenced path. The user will normally pass the path or the issue number directly.
-
-## Wayfinding operations
-
-Used by the `wayfinder` skill. The **map** is a file with one **child** file per ticket.
-
-- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
-- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
-- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
-- **Claim**: set `Status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.

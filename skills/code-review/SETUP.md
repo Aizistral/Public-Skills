@@ -2,7 +2,7 @@
 
 Read once by whoever installs the skill. An agent using the skill does not need this file.
 
-With the skill folder installed and nothing else done, the skill runs when it is invoked: by a request to review a change, or by the `implement` and `wastelayer` skills.
+With the skill folder installed and nothing else done, the skill runs when it is invoked by a request to review a change.
 
 ## Review every code change
 

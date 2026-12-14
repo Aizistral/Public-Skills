@@ -22,10 +22,8 @@ Standards runs last because it decides how necessary code should be organised, a
 
 The Standards reviewer reads the decision records for the area a change touches and reports a change that contradicts a record it did not update. Where the task plainly intended the change, updating the record is a routine correction. Where nothing says the decision changed, the finding goes to the user, who says whether the change or the record is wrong.
 
-The check sits in Standards because every reviewed change passes through it, and because it is neither a question of the specification nor of maintenance cost. Putting the duty in the `implement` skill was rejected: much code work never goes through that skill. Agents working outside review meet the duty through the project guide.
+The check sits in Standards because every reviewed change passes through it, and because it is neither a question of the specification nor of maintenance cost. Agents working outside review meet the duty through the project guide.
 
 ## The user disposes of Complexity concerns
 
 Complexity concerns do not enter the implementer's fix loop. Each goes to the user as a question with a recommendation, and the user accepts the burden, approves the change or chooses another direction. They are trade-offs that only the user can accept. Earlier approval of a requirement does not exempt it: the implementation may show a cost nobody saw when it was agreed.
-
-[Wastelayer](WASTELAYER.md) is the exception: its coordinator settles the concerns that stay inside the agreed requirements.

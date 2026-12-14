@@ -1,6 +1,7 @@
 ---
 name: t3-release-review
-description: Assess a stable T3 Code release against the installed version and identify changes relevant to the user's system and thread history. Use for release comparisons and whether an update is worthwhile.
+description: Compare a T3 Code release with the installed version and your usage.
+disable-model-invocation: true
 ---
 
 # T3 release review

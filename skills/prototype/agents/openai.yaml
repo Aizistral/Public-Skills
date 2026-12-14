@@ -1,3 +1,5 @@
 interface:
   display_name: "Prototype"
-  short_description: "Prototype to answer a design question"
+  short_description: "Explore UI or other visual alternatives and preserve or retire revisions"
+policy:
+  allow_implicit_invocation: false

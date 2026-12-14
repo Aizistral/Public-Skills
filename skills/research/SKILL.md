@@ -1,9 +1,9 @@
 ---
 name: research
-description: Investigate a question against high-trust primary sources and deliver the findings to the ticket they serve, or to the conversation when there is none. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.
+description: Investigate a question against high-trust primary sources and deliver the findings to the ticket they serve, or to the conversation when there is none. Use when the user wants a topic researched, docs or API facts gathered, or source evidence checked.
 ---
 
-Research is done by a **background agent** with a fresh context window, so you keep working while it reads. Spin one up and tell it the question and which ticket the research serves, or that there is none. It reads the code where it is. An agent that was itself dispatched to do the research does the job below itself.
+Answer small questions directly. Consider delegating independent reading when it would help other work proceed in parallel. Give the researcher the question and the relevant ticket, if any. An agent assigned the research does it directly.
 
 The job:
 

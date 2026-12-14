@@ -1,13 +1,11 @@
 ---
 name: code-review
-description: "Review code changes with independent Spec and Complexity reviewers followed by Standards for implement workflows, substantive specs or tickets, or explicit Spec requests; otherwise Standards only. Use for branches, commits, PRs, uncommitted work, and project-required completion reviews."
+description: "Review code changes with independent Spec and Complexity reviewers followed by Standards for substantive specs or tickets, or explicit Spec requests; otherwise Standards only. Use for branches, commits, PRs, uncommitted work, and project-required completion reviews."
 ---
 
 # Code review
 
-For Wastelayer ticket implementations, [Wastelayer ticket completion](references/WASTELAYER_TICKET_COMPLETION.md) overrides stage selection. For all Wastelayer reviews, apply the decision authority and dispositions supplied in the review brief. The review mechanics and axis-specific briefs below still apply.
-
-Review the complete task change. Use **Spec + Complexity, then Standards** when called by `implement`, when work has a substantive specification such as a ticket, or when Spec review is explicitly requested (including requests using the former Standards + Spec terminology). Complexity accompanies Spec wherever it applies. Otherwise use **Standards only**; a brief ordinary request does not require Spec or Complexity.
+Review the complete task change. Use **Spec + Complexity, then Standards** when work has a substantive specification such as a ticket, or when Spec review is explicitly requested (including requests using the former Standards + Spec terminology). Complexity accompanies Spec wherever it applies. Otherwise use **Standards only**; a brief ordinary request does not require Spec or Complexity.
 
 Review alone does not authorize code edits, commits, or pushes. Implementing callers follow [COMPLETION.md](references/COMPLETION.md) for corrections and handoff.
 
