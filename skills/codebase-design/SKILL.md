@@ -46,7 +46,13 @@ Good interfaces make testing natural:
 
 3. **Small surface area.** Fewer methods = fewer tests needed. Fewer params = simpler test setup.
 
-## Further guidance
+## Combining modules
 
-- When combining modules, [check how their dependencies affect testing](DEEPENING.md).
-- When exploring alternative interfaces, [compare different designs](DESIGN_IT_TWICE.md).
+When several modules expose details their callers have to coordinate, consider one operation that hides those details. Choose how to test it according to what it depends on.
+
+- **In-process computation or state.** Exercise the operation directly.
+- **A local substitute exists.** Run it against a compatible database or in-memory filesystem in tests. Keep that choice private when callers have no reason to know about it.
+- **A remote service you own.** Keep the rules in one place. Where substitution helps, describe the operations the caller needs and supply the network client in production and an in-memory implementation in tests.
+- **A third-party service.** Pass in the client and simulate its responses in tests. Check that the simulation covers the relevant failure modes.
+
+When combining modules, test the outcomes callers observe. Replace redundant tests of internal steps once the new tests cover the same behaviour, including failures.

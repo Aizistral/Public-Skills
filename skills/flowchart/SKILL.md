@@ -17,6 +17,4 @@ For an interactive walkthrough, keep the full diagram visible. Highlight the cur
 
 ## Keeping substantial interactive work
 
-Keep each standalone walkthrough in its own local Git repository at `~/.agents/prototypes/<project>/<experiment>/`. Use a project branch for an integrated walkthrough. Commit before each presentation, explaining what changed and why. Branch from the relevant commit to explore a different direction and retain earlier branches. Report the path or branch, commit and launch instructions to the user and on any relevant ticket using `issue-tracker`. Keep the history available while feedback is pending.
-
-When asked to retire the walkthrough, read `RETIREMENT.md` in the installed `prototype` folder for the archive and restore procedure. Keep the work if its question is still open.
+For substantial interactive walkthroughs, follow **Where it lives** and **Revisions** in the installed `prototype/SKILL.md`. Use `issue-tracker` for ticket updates. When asked to retire a walkthrough, follow `prototype/RETIREMENT.md`. Read these references directly without starting a visual exploration.

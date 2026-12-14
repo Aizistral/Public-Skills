@@ -4,7 +4,6 @@ For a project whose issues and specs live as GitLab issues. Use the [`glab`](htt
 
 ## Conventions
 
-- Assign an issue to yourself with `glab issue update <n> --assignee @me`. Link related tickets with `glab issue create --linked-issues <n> --link-type relates_to`.
 - **Blocking**: GitLab's **native blocking link**, the canonical, UI-visible representation. Add it with the `/blocked_by #<n>` quick action, posted as a note (`glab issue note <child> --message "/blocked_by #<blocker>"`). Native blocking links are a Premium/Ultimate feature; on the free tier (or where unavailable) fall back to a `Blocked by: #<n>, #<n>` line at the top of the description. A ticket is unblocked when every blocker is closed.
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.
 - **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.

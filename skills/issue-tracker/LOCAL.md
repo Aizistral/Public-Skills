@@ -4,8 +4,8 @@ For a project whose issues and specs live as markdown files in `.scratch/`.
 
 ## Conventions
 
-- To claim a ticket, set `Status: claimed`. To resolve it, record the outcome in the comments and set `Status: resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
+- To resolve a ticket, record the outcome in the comments and set `Status: resolved`.
+- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every listed ticket has a closed status, such as `resolved` or `wontfix`.
 - One feature per directory: `.scratch/<feature-slug>/`
 - The spec is `.scratch/<feature-slug>/spec.md`
 - Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file

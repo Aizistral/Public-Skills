@@ -11,7 +11,7 @@ A usable local path in MCP output is enough to open the original file directly. 
 
 ## Missing attachment information
 
-On the thread's host, list files directly under `~/.t3/userdata/attachments/` (or the active T3 data directory's `attachments/`). Match the literal prefix `<exact-thread-id>-` including the separator. Keep prefixes such as `mcp:` intact. A match identifies a thread, not a message.
+On the thread's host, list files directly under `~/.t3/userdata/attachments/` (or the active T3 data directory's `attachments/`). For the filename prefix only, replace each `:` in the thread ID with `-` and append a final `-`. For example, `mcp:launch:abc` becomes `mcp-launch-abc-`. Match this prefix literally. Treat the results as candidates until verified.
 
 Use a sole match directly only when independent evidence ties it to the request. Check any known attachment ID, type, size and expected content. For example, inspect the only image when the user asks for the sole screenshot of a specific dialog. A unique filename alone cannot identify a particular message. Never choose by timestamp or directory order.
 
@@ -23,7 +23,7 @@ python "$env:USERPROFILE/.agents/skills/t3-attachment-recovery/scripts/find_atta
 
 What the helper needs on the machine is in [SETUP.md](SETUP.md).
 
-Use `--message-id` to narrow a known message, or `--context-id` for the final ID in a `t3-context://v1/file/file_...` reference. Context IDs and attachment storage IDs differ; the helper joins them through message metadata. Thread IDs are opaque strings, including prefixes such as `mcp:`.
+Use `--message-id` to narrow a known message, or `--context-id` for the final ID in a `t3-context://v1/file/file_...` reference. Context IDs and attachment storage IDs differ; the helper joins them through message metadata. Pass the original thread ID to `--thread-id`, keeping all colons intact.
 
 The helper reads `~/.t3/userdata/statev2.sqlite` in SQLite read-only mode, inspects its schema, and emits only attachment metadata and matching local paths. It prefers V2 message rows even when legacy projections coexist. It does not export conversations or inspect provider sessions.
 

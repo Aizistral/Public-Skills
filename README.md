@@ -19,7 +19,7 @@ The columns say what a partial install has to bring along:
 - **Setup** links what a machine needs beyond the skill's folder. "none" means the folder is enough.
 - **Uses** lists the skills a skill names. Install them with it; each brings its own setup.
 
-The **†** mark means you invoke the skill explicitly. Other skills can also be selected by the agent. A dependency on a reference file only requires the file to be installed.
+The **†** mark means you invoke the skill explicitly. Other skills can also be selected by the agent.
 
 ### Planning and deciding
 
@@ -29,7 +29,7 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 | `grill-with-docs` | † The same interview, writing glossary and decision records as it goes | any | none | `grilling`, `domain-modeling` |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
 | `prototype` | † Explores UI and other visual alternatives, preserving revisions until retirement | any | none | `issue-tracker` |
-| `flowchart` | † Traces calls and values through a system | any | none | `prototype` (retirement reference), `issue-tracker` |
+| `flowchart` | † Traces calls and values through a system | any | none | `prototype`, `issue-tracker` |
 | `codebase-design` | Designs simpler interfaces using project terminology | any | none | |
 | `teach` | † Teaches you a skill or concept inside a workspace | any | none | |
 | `note-taker` | † Collects your messages until you say what to do with them | any | none | |
@@ -76,15 +76,15 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 
 - `~/.agents/research/` holds findings and other one-off material that had no ticket to go on or could not be attached to one, and the originals of files attached on a local markdown tracker. Nothing removes them: they are yours to read and delete.
 - `~/.agents/review-reports/` holds the reports of `code-review`, kept the same way.
-- `~/.agents/prototypes/` holds standalone prototypes, one Git repository per experiment, and the archives of retired prototypes that stayed on the machine. Nothing retires a prototype by itself: your environment may, and otherwise you ask an agent to. Retiring archives what is worth keeping and proves the archive restores; only then is a standalone prototype's repository removed.
+- `~/.agents/prototypes/` holds standalone prototypes and substantial interactive flowcharts, one Git repository per experiment, and the archives of retired prototypes that stayed on the machine. Nothing retires a prototype by itself: your environment may, and otherwise you ask an agent to. Retiring archives what is worth keeping and proves the archive restores; only then is a standalone prototype's repository removed.
 
 ## Where the skills come from
 
 | Skills | Origin |
 | --- | --- |
 | `grill-with-docs`, `grilling`, `pr`, `teach`, `triage` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). Local differences cover skill names, document paths and references to other skills |
-| `code-review`, `prototype`, `setup-agent-docs`, `writing-for-agents` | Forks from `3cca18b368ae95cdbdebbff572ccafa662551015`, compared with the refresh revision since. The setup skill was originally `setup-matt-pocock-skills` |
-| `codebase-design`, `domain-modeling`, `research`, `retro` | Forks from `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They use project terminology, living decision records, optional research delegation with ticket delivery, and evidence of friction for retrospectives, respectively |
+| `code-review`, `prototype`, `setup-agent-docs`, `writing-for-agents` | Forks of [mattpocock/skills](https://github.com/mattpocock/skills) from `3cca18b368ae95cdbdebbff572ccafa662551015`, compared with the refresh revision since. Local changes cover independent review stages, visual experiments with revision history, policy-aware project setup (originally `setup-matt-pocock-skills`) and guidance on skill invocation, respectively |
+| `codebase-design`, `domain-modeling`, `research`, `retro` | Forks of [mattpocock/skills](https://github.com/mattpocock/skills) from `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They use project terminology, living decision records, optional research delegation with ticket delivery, and evidence of friction for retrospectives, respectively |
 | Every other skill | Written here |
 
 The forks came from the private repositories they were developed in, without their history. Refresh only the copies listed above. Exclude `ask-matt`, `implement-spec` (formerly forked here as `wastelayer`) and these retired names, including any upstream equivalents — `wayfinder`, `to-spec`, `to-tickets`, `skeleton`, `implement`, `grill-me`, `to-questionnaire`, `wait-what`, `handoff`, `wizard`, `tdd`, `improve-codebase-architecture`, `diagnosing-bugs`.
