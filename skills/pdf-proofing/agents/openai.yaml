@@ -1,0 +1,4 @@
+interface:
+  short_description: "Render a PDF you made and check every page"
+policy:
+  allow_implicit_invocation: true
