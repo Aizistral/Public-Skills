@@ -1,5 +1,4 @@
 interface:
-  display_name: "Flowchart"
   short_description: "Trace calls and data through a system using an interaction diagram"
 policy:
   allow_implicit_invocation: false

@@ -1,4 +1,2 @@
-interface:
-  display_name: "Note Taker"
 policy:
   allow_implicit_invocation: false
