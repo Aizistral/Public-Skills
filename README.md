@@ -25,8 +25,6 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
-| `grill` | Interviews you about a plan, one decision at a time | any | none | |
-| `grill-with-docs` | † The same interview, writing glossary and decision records as it goes | any | none | `grill`, `domain-modeling` |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
 | `prototype` | † Explores UI and other visual alternatives, preserving revisions until retirement | any | none | `issue-tracker` |
 | `flowchart` | † Traces calls and values through a system | any | none | `prototype`, `issue-tracker` |
@@ -50,7 +48,7 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 | --- | --- | --- | --- | --- |
 | `setup-agent-docs` | † Sets up a project's guide, tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling`, `triage` (if installed), `code-review` (standards reference) |
 | `issue-tracker` | Operates GitHub, GitLab or local markdown issues | any | [required](skills/issue-tracker/SETUP.md) | `setup-agent-docs` |
-| `triage` | † Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs`, `grill`, `domain-modeling` |
+| `triage` | † Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs` |
 | `domain-modeling` | Keeps a project's glossary and decision records | any | none | |
 | `writing-for-agents` | How to write skills and agent instructions | any | none | |
 
@@ -83,12 +81,13 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 
 | Skills | Origin |
 | --- | --- |
-| `grill-with-docs`, `grill`, `pr`, `teach`, `triage` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). Local differences cover skill names, document paths, references to other skills and the absence of Codex display names |
+| `pr`, `teach` | Copies from [mattpocock/skills](https://github.com/mattpocock/skills), last refreshed on 2026-12-02 from revision `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). Local differences cover skill names, document paths, references to other skills and the absence of Codex display names |
+| `triage` | Fork of [mattpocock/skills](https://github.com/mattpocock/skills) from `d1478fcb140db0b93c0c8df17bcfd311844749d0`. It scopes a useful next step and leaves implementation decisions to the agent. |
 | `code-review`, `prototype`, `setup-agent-docs`, `writing-for-agents` | Forks of [mattpocock/skills](https://github.com/mattpocock/skills) from `3cca18b368ae95cdbdebbff572ccafa662551015`, compared with the refresh revision since. Local changes cover independent review stages, visual experiments with revision history, policy-aware project setup (originally `setup-matt-pocock-skills`) and guidance on skill invocation, respectively |
 | `codebase-design`, `domain-modeling`, `research`, `retro` | Forks of [mattpocock/skills](https://github.com/mattpocock/skills) from `d1478fcb140db0b93c0c8df17bcfd311844749d0` (v1.3.2). They use project terminology, living decision records, optional research delegation with ticket delivery, and evidence of friction for retrospectives, respectively |
 | Every other skill | Written here |
 
-The forks came from the private repositories they were developed in, without their history. Refresh only the copies listed above. Exclude `ask-matt`, `implement-spec` (formerly forked here as `wastelayer`) and these retired names, including any upstream equivalents — `wayfinder`, `to-spec`, `to-tickets`, `skeleton`, `implement`, `grill-me`, `to-questionnaire`, `wait-what`, `handoff`, `wizard`, `tdd`, `improve-codebase-architecture`, `diagnosing-bugs`.
+The forks came from the private repositories they were developed in, without their history. Refresh only the copies listed above. Exclude `ask-matt`, `implement-spec` (formerly forked here as `wastelayer`) and these retired names, including any upstream equivalents — `wayfinder`, `to-spec`, `to-tickets`, `skeleton`, `implement`, `grill`, `grill-with-docs`, `grill-me`, `to-questionnaire`, `wait-what`, `handoff`, `wizard`, `tdd`, `improve-codebase-architecture`, `diagnosing-bugs`.
 
 ## Maintaining
 

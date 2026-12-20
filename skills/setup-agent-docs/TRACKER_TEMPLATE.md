@@ -8,7 +8,7 @@ Issues and specs live in GitHub Issues on `<owner>/<repo>`. Pull requests from o
 | ----------------- | ----------------------------------------------------------- |
 | `needs-triage`    | A maintainer needs to evaluate this issue                   |
 | `needs-info`      | Waiting on the reporter for more information                |
-| `ready-for-agent` | Fully specified, ready for an agent to implement unattended |
+| `ready-for-agent` | An agent can undertake the agreed next step independently |
 | `ready-for-human` | Requires human implementation                               |
 | `wontfix`         | Will not be actioned                                        |
 

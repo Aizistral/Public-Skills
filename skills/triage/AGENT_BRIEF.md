@@ -1,8 +1,8 @@
 # Writing Agent Briefs
 
-An agent brief is a structured comment posted on a GitHub issue or PR when it moves to `ready-for-agent`. It is the authoritative specification that an AFK agent will work from. The original body and discussion are context: the agent brief is the contract.
+An agent brief records the agreed assignment for an agent picking up the issue or PR later. Explain why the work matters and what would count as success. Keep tentative ideas distinguishable from requirements.
 
-The brief states **what the agent should do**, which stretches to both surfaces: for an issue, that's building the change from nothing; for a PR, it's what's left to do *to the existing diff*: finish it, close gaps, address review points. Same principles either way; the PR example below shows the difference.
+For a PR, describe what remains to do on the existing diff. For an issue, the assignment can be an investigation, a first working example or the full change.
 
 ## Principles
 
@@ -10,8 +10,7 @@ The brief states **what the agent should do**, which stretches to both surfaces:
 
 The issue may sit in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the brief so it stays useful even as files are renamed, moved, or refactored.
 
-- **Do** describe interfaces, types, and behavioral contracts
-- **Do** name specific types, function signatures, or config shapes that the agent should look for or modify
+- Describe the intended behavior. Name specific types or signatures when they are part of the agreed contract.
 - **Don't** reference file paths: they go stale
 - **Don't** reference line numbers
 - **Don't** assume the current implementation structure will remain the same
@@ -25,16 +24,16 @@ Describe **what** the system should do, not **how** to implement it. The agent w
 - **Good:** "When a user runs the `triage` skill with no arguments, they should see a summary of issues needing attention"
 - **Bad:** "Add a switch statement in the main handler function"
 
-### Complete acceptance criteria
+### Evidence of success
 
-The agent needs to know when it's done. Every agent brief must have concrete, testable acceptance criteria. Each criterion should be independently verifiable.
+Give a concrete way to recognise success for this step. For an investigation, say what we want to learn. Leave the choice of checks to the agent unless a particular check is required.
 
 - **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
 - **Bad:** "Triage should work correctly"
 
 ### Explicit scope boundaries
 
-State what is out of scope. This prevents the agent from gold-plating or making assumptions about adjacent features.
+Mention real limits on the assignment. Omit template sections that add nothing.
 
 ## Template
 
@@ -50,7 +49,7 @@ For enhancements, this is the status quo the feature builds on.
 
 **Desired behavior:**
 Describe what should happen after the agent's work is complete.
-Be specific about edge cases and error conditions.
+Include edge cases that materially define the outcome.
 
 **Key interfaces:**
 - `TypeName`: what needs to change and why
