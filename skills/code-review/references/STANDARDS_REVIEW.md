@@ -2,7 +2,7 @@
 
 Instructions for the independent Standards reviewer. Inspect the supplied task change and produce findings; leave implementation corrections to the caller.
 
-When preceded by Spec and Complexity review, work within the supplied settled requirements and user decisions. Apply advisory smells in that context; recommend remedies compatible with the chosen design. This workflow treats Standards as the final pass whose corrections do not require new user tradeoffs, even when they affect behavior.
+Work within the agreed requirements and decisions. Recommend remedies compatible with the chosen design. Keep advisory smells distinct from defects.
 
 ## Discover and read standards
 

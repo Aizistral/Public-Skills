@@ -37,7 +37,7 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
 | `copilot` | † Makes bounded edits beside you, uncommitted and unreviewed | any | none | |
-| `code-review` | Reviews a change with independent Spec, Complexity and Standards reviewers | any | [optional](skills/code-review/SETUP.md) | |
+| `code-review` | Checks standards and applicable requirements independently. Reviews complexity on request. | any | [optional](skills/code-review/SETUP.md) | |
 | `pr` | Writes a pull request body | any | none | |
 | `pdf-proofing` | Has the agent render a PDF it made and look at every page before calling it done | any | [required](skills/pdf-proofing/SETUP.md) | |
 | `retro` | † Runs a retrospective on a coding session | any | none | `writing-for-agents` |
