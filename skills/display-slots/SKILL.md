@@ -46,7 +46,7 @@ Work in a loop: act, then read the screenshot the action printed. A screenshot i
   slot xdotool key Escape sleep 1 mousemove 640 420 sleep 0.5 mousedown 1 sleep 0.3 mouseup 1 sleep 5 type 'some text'
   ```
 
-  - **A click in a chain** is `mousemove <x> <y> sleep 0.5 mousedown 1 sleep 0.3 mouseup 1`, which is what `slot click` sends. The first `sleep` has to outlast one frame of the program; `xdotool`'s own `click` waits for nothing.
+  - **A click in a chain** is `mousemove <x> <y> sleep 0.5 mousedown 1 sleep 0.3 mouseup 1`. The first `sleep` has to outlast one frame of the program; `xdotool`'s own `click` waits for nothing.
   - **A chain stops at the first action that fails,** and the call fails with it.
   - **When a chain ends somewhere unexpected,** run its actions as separate calls and read the screenshot of each.
   - **A sequence to repeat** goes in a file of `xdotool` commands, run with `slot xdotool <file>`. Each line is a chain of its own, and a line that starts with `#` is a comment:
