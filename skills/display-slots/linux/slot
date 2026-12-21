@@ -254,9 +254,9 @@ drive() {
             [[ "${1:-}" =~ ^[0-9]+$ && "${2:-}" =~ ^[0-9]+$ ]] && [ -n "$button" ] && [ $# -le 3 ] \
                 || die "usage: slot click <x> <y> [left|middle|right]"
             # The pointer rests before the press: a program that works out what the pointer is over once per
-            # frame gives a press that arrives sooner to whatever was under the pointer before. The button
-            # is held: a program that reads the mouse once per frame misses a shorter click. Both waits
-            # are for a program that draws slowly.
+            # frame gives a press that arrives before its next frame to whatever was under the pointer
+            # before. The button is held as a precaution, for a program that reads the mouse once per frame
+            # instead of taking its events.
             xdotool mousemove "$1" "$2" sleep "$rest" mousedown "$button" sleep 0.3 mouseup "$button" || exit 1
             ;;
         xdotool)

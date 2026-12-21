@@ -28,7 +28,7 @@ The command is `slot`. It knows the thread from `T3CODE_THREAD_ID`, so only `slo
 
 Work in a loop: act, then read the screenshot the action printed. A screenshot is the slot's whole screen, 1280×720, so a point in it is the point to click.
 
-- **Click with `slot click`,** which rests the pointer on the point and then holds the button, each for long enough that a program drawing a few frames a second takes the click for that point. Everything else is `xdotool`'s own vocabulary:
+- **Click with `slot click`,** which rests the pointer on the point for half a second before it presses. Many programs work out what the pointer is over once per frame, and give a press that arrives before the next frame to whatever was under the pointer before. Half a second covers a program that draws two frames a second or more. For a slower one, as a game while it loads, move the pointer first with `slot xdotool mousemove <x> <y>`, then `slot click` the same point. Everything else is `xdotool`'s own vocabulary:
 
   ```sh
   slot xdotool key F3                              # a key or a combination, such as ctrl+s
@@ -46,10 +46,20 @@ Work in a loop: act, then read the screenshot the action printed. A screenshot i
   slot xdotool key Escape sleep 1 mousemove 640 420 sleep 0.5 mousedown 1 sleep 0.3 mouseup 1 sleep 5 type 'some text'
   ```
 
-  - **A click in a chain** is `mousemove <x> <y> sleep 0.5 mousedown 1 sleep 0.3 mouseup 1`. The first `sleep` has to outlast one frame of the program: many programs work out what the pointer is over once per frame, and a press that arrives sooner goes to whatever was under the pointer before the move. `xdotool`'s own `click` waits for nothing.
-  - **A sequence to repeat** goes in a file, one action per line, run with `slot xdotool <file>`.
+  - **A click in a chain** is `mousemove <x> <y> sleep 0.5 mousedown 1 sleep 0.3 mouseup 1`, which is what `slot click` sends. The first `sleep` has to outlast one frame of the program; `xdotool`'s own `click` waits for nothing.
+  - **A chain stops at the first action that fails,** and the call fails with it.
   - **When a chain ends somewhere unexpected,** run its actions as separate calls and read the screenshot of each.
-- **A keypad key,** such as `KP_1`, flips Num Lock each time `xdotool` sends it.
+  - **A sequence to repeat** goes in a file of `xdotool` commands, run with `slot xdotool <file>`. Each line is a chain of its own, and `#` starts a comment:
+
+    ```
+    # open the menu and choose its second entry
+    key Escape sleep 1
+    mousemove 640 420 sleep 0.5 mousedown 1 sleep 0.3 mouseup 1
+    ```
+
+    A line that fails does not stop the lines after it, and the call fails only when the last line does. A word that starts with `$` is replaced by an environment variable or an argument.
+- **A function key that arrives with Alt held,** so that F4 closes the window, means the slot was made by an older `slot`. Release it and start the program again.
+- **A keypad key,** such as `KP_1`, reaches the program with Num Lock pressed around it and leaves Num Lock changed for what follows. The next keypad key changes it back, so send them in pairs when Num Lock matters.
 - **Screenshots are deleted with the slot.** Copy one that has to stay to a place of your own: `cp "$(slot shot)" <file>`, or `cp` with the path any action printed.
 
 ## Room on the machine
