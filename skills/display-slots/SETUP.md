@@ -4,7 +4,7 @@ How to set the `slot` command up on a Linux machine, and how a slot is built, fo
 
 ## Setting up
 
-Needs `Xvfb`, `openbox`, `xprop`, `xdotool`, ImageMagick's `import`, a systemd user session and, for GPU rendering, whatever the machine's renderers call.
+Needs `Xvfb`, `openbox`, `xprop`, `setxkbmap`, `xdotool`, ImageMagick's `import`, a systemd user session and, for GPU rendering, whatever the machine's renderers call.
 
 1. Link the command where every thread finds it, from the clone of this source:
 
@@ -34,5 +34,6 @@ Needs `Xvfb`, `openbox`, `xprop`, `xdotool`, ImageMagick's `import`, a systemd u
 ## How a slot is built
 
 - **A slot is a systemd slice of the user,** `display-slot-<number>.slice`, which is where to look when one misbehaves: `systemctl --user status 'display-slot-*'`. Idle slots are closed by `display-slots-tidy.timer`.
+- **Keyboard:** a slot's keymap is the default one with the option `srvrkeys:none`. Without it `xdotool` sends F1 to F12 with Alt held, so that its F4 closes the window; `setxkbmap -display :<display> -query` shows whether a slot still has the option. A slot keeps the keymap it was made with.
 - **Sound:** programs in a slot cannot reach the machine's sound servers, through which the user would hear them.
 - **Crashes:** programs in a slot run with a core size limit of one byte. A kernel that pipes core dumps to a crash reporter, as Ubuntu's apport, pipes none at that limit, so the reporter neither announces a crash on the user's screen nor keeps the program alive while it collects the dump.
