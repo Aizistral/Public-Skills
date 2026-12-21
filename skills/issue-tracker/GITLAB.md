@@ -6,7 +6,7 @@ For a project whose issues and specs live as GitLab issues. Use the [`glab`](htt
 
 - **Blocking**: GitLab's **native blocking link**, the canonical, UI-visible representation. Add it with the `/blocked_by #<n>` quick action, posted as a note (`glab issue note <child> --message "/blocked_by #<blocker>"`). Native blocking links are a Premium/Ultimate feature; on the free tier (or where unavailable) fall back to a `Blocked by: #<n>, #<n>` line at the top of the description. Check `glab api projects/:id/issues/<issue-iid>/links` for links with `link_type` equal to `is_blocked_by` and `state` equal to `opened`, or inspect each ticket listed in the fallback line. A ticket is unblocked when every blocker is closed.
 - **Create an issue**: `glab issue create --title "..." --description "..."`. Use a heredoc for multi-line descriptions. Pass `--description -` to open an editor.
-- **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.
+- **Read an issue**: `glab issue view <number>` for the description, then `glab api --paginate --output ndjson "projects/:id/issues/<number>/notes?per_page=100"` for the discussion. Read the notes with `system: false` and check their count against the reported comment count. `glab issue view --comments` can report the right count and still omit the discussion.
 - **List issues**: `glab issue list -O json` with appropriate `--label` filters.
 - **Search for an existing issue**: `glab issue list --search "<terms>" --per-page 100 -O json`. It lists open issues and searches titles and descriptions; comments are not searched.
 - **Comment on an issue**: `glab issue note <number> --message "..."`. GitLab calls comments "notes". A note holds about 1 MB of text, unless the instance sets less.
