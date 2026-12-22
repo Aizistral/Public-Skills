@@ -7,7 +7,7 @@ screen=1280x720x24
 idle_minutes=30    # an empty slot that was not in use for this long is closed
 check_minutes=5    # how often the timer looks for slots to close
 settle=0.5         # seconds between an action in a slot and the screenshot of its result
-rest=0.5           # seconds the pointer rests where 'slot click' moved it before the button goes down
+rest=0.2           # seconds the pointer rests where 'slot click' moved it before the button goes down
 # The core size limit of everything in a slot. Where the kernel pipes cores to a crash reporter, it does so whatever
 # the limit, except at exactly one byte: that marks a crash of the reporter itself, whose core is not piped. Ubuntu's
 # reporter, apport, announces each crash on the user's screen and keeps the crashed program alive for as long as
