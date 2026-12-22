@@ -1,7 +1,6 @@
 ---
 name: t3-release-review
 description: Compare a T3 Code release with the installed version and your usage.
-disable-model-invocation: true
 ---
 
 # T3 release review

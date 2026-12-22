@@ -1,7 +1,6 @@
 ---
 name: flowchart
 description: Trace calls and data through a system using an interaction diagram.
-disable-model-invocation: true
 ---
 
 # Interaction flow

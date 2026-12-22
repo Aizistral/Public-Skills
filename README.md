@@ -19,36 +19,36 @@ The columns say what a partial install has to bring along:
 - **Setup** links what a machine needs beyond the skill's folder. "none" means the folder is enough.
 - **Uses** lists the skills a skill names. Install them with it; each brings its own setup.
 
-The **†** mark means you invoke the skill explicitly. Other skills can also be selected by the agent.
+Agents can select every skill in this catalogue. You can also invoke any skill by name.
 
 ### Planning and deciding
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
 | `research` | Investigates a question against primary sources and delivers the findings to their ticket or the conversation | any | none | `issue-tracker` |
-| `prototype` | † Explores UI and other visual alternatives, preserving revisions until retirement | any | none | `issue-tracker` |
-| `flowchart` | † Traces calls and values through a system | any | none | `prototype`, `issue-tracker` |
+| `prototype` | Explores UI and other visual alternatives, preserving revisions until retirement | any | none | `issue-tracker` |
+| `flowchart` | Traces calls and values through a system | any | none | `prototype`, `issue-tracker` |
 | `codebase-design` | Designs simpler interfaces using project terminology | any | none | |
-| `teach` | † Teaches you a skill or concept inside a workspace | any | none | |
-| `note-taker` | † Collects your messages until you say what to do with them | any | none | |
+| `teach` | Teaches you a skill or concept inside a workspace | any | none | |
+| `note-taker` | Collects your messages until you say what to do with them | any | none | |
 
 ### Building and reviewing
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
-| `copilot` | † Makes bounded edits beside you, uncommitted and unreviewed | any | none | |
+| `copilot` | Makes bounded edits beside you, uncommitted and unreviewed | any | none | |
 | `code-review` | Checks standards and applicable requirements independently. Reviews complexity on request. | any | [optional](skills/code-review/SETUP.md) | |
 | `pr` | Writes a pull request body | any | none | |
 | `pdf-proofing` | Has the agent render a PDF it made and look at every page before calling it done | any | [required](skills/pdf-proofing/SETUP.md) | |
-| `retro` | † Runs a retrospective on a coding session | any | none | `writing-for-agents` |
+| `retro` | Runs a retrospective on a coding session | any | none | `writing-for-agents` |
 
 ### Project documents and tracker
 
 | Skill | What it does | Works in | Setup | Uses |
 | --- | --- | --- | --- | --- |
-| `setup-agent-docs` | † Sets up a project's guide, tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling`, `triage` (if installed), `code-review` (standards reference) |
+| `setup-agent-docs` | Sets up a project's guide, tracker document, labels and coding standards, to a documentation policy when there is one, and proposes a migration of older documents | any | none | `issue-tracker`, `domain-modeling`, `triage` (if installed), `code-review` (standards reference) |
 | `issue-tracker` | Operates GitHub, GitLab or local markdown issues | any | [required](skills/issue-tracker/SETUP.md) | `setup-agent-docs` |
-| `triage` | † Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs` |
+| `triage` | Moves issues and outside pull requests through triage | any | none | `issue-tracker`, `setup-agent-docs` |
 | `domain-modeling` | Keeps a project's glossary and decision records | any | none | |
 | `writing-for-agents` | How to write skills and agent instructions | any | none | |
 
@@ -69,7 +69,7 @@ The **†** mark means you invoke the skill explicitly. Other skills can also be
 | --- | --- | --- | --- | --- |
 | `t3-code-source` | Answers how T3 Code works from its source | T3 Code | [required](skills/t3-code-source/SETUP.md) | |
 | `t3-attachment-recovery` | Recovers a thread's attachments from local storage | T3 Code | [required](skills/t3-attachment-recovery/SETUP.md) | |
-| `t3-release-review` | † Weighs a T3 Code release against your installed version and history | T3 Code | none | |
+| `t3-release-review` | Weighs a T3 Code release against your installed version and history | T3 Code | none | |
 
 ## What the skills keep on a machine
 

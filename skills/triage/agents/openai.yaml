@@ -1,4 +1,4 @@
 interface:
   short_description: "Move issues through triage roles"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

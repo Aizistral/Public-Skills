@@ -1,7 +1,6 @@
 ---
 name: setup-agent-docs
 description: "Set up a project's agent documents: its guide, tracker document, labels and coding standards, following the project's documentation policy when it has one."
-disable-model-invocation: true
 ---
 
 # Setup agent docs

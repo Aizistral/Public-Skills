@@ -1,7 +1,6 @@
 ---
 name: note-taker
 description: "Acknowledge user messages and feedback until instructed what to do with them."
-disable-model-invocation: true
 ---
 
 # Note Taker

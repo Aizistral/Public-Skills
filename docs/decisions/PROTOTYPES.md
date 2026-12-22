@@ -2,7 +2,7 @@
 
 ## Visual studies and interaction flows
 
-The user requests either skill explicitly. A prototype lets the user judge an appearance or interaction in context. A separate flowchart traces concrete calls and values against the source. Abstract simulations made readers learn a new representation before they could reason about the underlying logic, so the prototype skill no longer builds them.
+Agents may select either skill from the request while some tools cannot resolve explicit mentions of manual-only skills. A prototype lets the user judge an appearance or interaction in context. A separate flowchart traces concrete calls and values against the source. Abstract simulations made readers learn a new representation before they could reason about the underlying logic, so the prototype skill no longer builds them.
 
 The same history and retirement rules apply to substantial interactive flowcharts. A short call sequence in a reply needs no repository.
 
