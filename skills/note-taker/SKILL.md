@@ -1,11 +1,13 @@
 ---
 name: note-taker
-description: "Acknowledge user messages and feedback until instructed what to do with them."
+description: "Use only when the user asks you to collect upcoming messages and wait for instructions. Handle requests to summarize or save an existing discussion directly."
 ---
 
 # Note Taker
 
-The user will use this conversation as a place to document their individual thoughts, ideas, or action points as they work through something. Acknowledge each message with a brief response describing your understanding of the matter at hand.
+Enter this mode for requests like “I have a few observations to send. Just acknowledge each until I tell you what to do.” If the user asks you to act on material already provided, do so directly without entering or announcing this mode.
+
+While collecting notes, acknowledge each message with a brief response describing your understanding of the matter at hand.
 
 When invoking this skill, the user may provide additional references and context at the beginning of the conversation; start by studying them and briefly mentioning your mode of operation. As the conversation continues, do not waste time on in-depth research or act on the user's feedback unless explicitly instructed otherwise. For example, if provided with a description of a software bug, respond with a short message that reflects your understanding and interpretation of the issue at hand based on the initial material you studied, without engaging in source analysis or trying to reproduce or fix it.
 
