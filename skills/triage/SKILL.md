@@ -1,106 +1,51 @@
 ---
 name: triage
-description: Categorise issues and external PRs, verify claims and brief an agent on the next step.
+description: Turn a problem, issue or pull request into work an agent can take on independently.
 disable-model-invocation: true
 ---
 
 # Triage
 
-Move issues on the project issue tracker through a small state machine of triage roles.
+Help the user decide what to do about a problem. Keep asking yourself **do we understand enough about a good outcome for someone to make a worthwhile attempt?** Say when the answer becomes yes, even in the middle of a design discussion.
 
-If this repo treats external pull requests as a request surface (see the issue-tracker config), triage covers them too: **a PR is an issue with attached code**, using the same roles, same states, and same machine, with a few deltas marked "for a PR" below. Resolve a bare `#42` to an issue or PR per the tracker config.
+The user can bring a symptom, a proposal, an issue or a pull request. Start where they are. For tracker work use `issue-tracker` and [TRACKER.md](TRACKER.md). A queue query, a direct state change or a request to record an already settled decision goes straight there. A conversation can start and end without a ticket.
 
-## Reference docs
+## Understand the problem and the undertaking
 
-- [AGENT_BRIEF.md](AGENT_BRIEF.md): how to write durable agent briefs
-- [OUT_OF_SCOPE.md](OUT_OF_SCOPE.md): how the `.out-of-scope/` knowledge base works
+Find a concrete example. Who is trying to do what, what happens today, and why does that matter? If the user brought a solution, work backwards from it. Check how the project actually behaves, including relevant decisions, terminology and earlier attempts. Bring back what changes your understanding or theirs. Resolve factual questions yourself wherever you can.
 
-## Roles
+Keep two things distinct throughout the conversation.
 
-Two **category** roles:
+- **The problem.** What would a good solution let someone do, even if we could change everything?
+- **The undertaking.** What are we trying to deliver now, to whom, and what will they do with it? Use any promises, deadlines, acceptable compromises and fallbacks the user has given you.
 
-- `bug`: something is broken
-- `enhancement`: new feature or improvement
+A proposal to compare, a working baseline for someone else to extend and a release people will rely on can all concern the same feature. Each calls for different evidence of success. Infer the distinction from context. Clarify it when two plausible readings would lead to materially different assignments.
 
-Five **state** roles:
+## Make the discussion earn its time
 
-- `needs-triage`: maintainer needs to evaluate
-- `needs-info`: waiting on reporter for more information
-- `ready-for-agent`: an agent can undertake the agreed work independently
-- `ready-for-human`: needs human implementation
-- `wontfix`: will not be actioned
+Lead with your best account of the problem and a recommendation grounded in what you found. For a straightforward case this can take a sentence. If the assignment is already clear, proceed to the handoff within the user's instructions.
 
-For a PR, the same states read against the attached code: `ready-for-agent` means a brief is attached and an agent should take the next step on the diff; `ready-for-human` means it's ready for a human to merge.
+**Look beyond the proposed fix.** When a specific case exposes a wider problem, show the connection with an example and explain what it could change. Give the user a way to pursue the immediate improvement in the same response. A larger opportunity can be worth knowing about even when it changes nothing we need to do today.
 
-Every triaged issue should carry exactly one category role and one state role. If state roles conflict, flag it and ask the maintainer before doing anything else.
+> "The same draft can be overwritten from two tabs. A warning on close would help with accidental exits but would miss that case. We can ship the warning independently. If the promise is that edits survive, we should look at how concurrent saves work."
 
-These are canonical role names. The actual label strings used in the issue tracker may differ. The mapping should have been provided to you. If not, tell the user to run the `setup-agent-docs` skill.
+**Follow the user's curiosity.** If they want to explore the ideal solution, set today's constraints aside and reason from the desired experience. Challenge premises, compare genuinely different approaches and follow implications across the system. Keep track of which ideas are exploratory. When returning to practical work, recommend what to keep, what to compromise on and what can wait. Explain the cost of the compromise. The user can go straight to the practical answer or return to exploration at any point.
 
-State transitions: an unlabeled issue normally goes to `needs-triage` first; from there it moves to `needs-info`, `ready-for-agent`, `ready-for-human`, or `wontfix`. `needs-info` returns to `needs-triage` once the reporter replies. The maintainer can override at any time; flag transitions that look unusual and ask before proceeding.
+**Choose how to resolve each uncertainty.**
 
-## Invocation
+- If the user's history, taste, commitments or authority could change the direction, show the consequential choice, your recommendation and what depends on it. Give one question room when its answer changes the others. Group independent choices with proposed defaults so the user can respond only to the exceptions.
+- If the choice is hard to express in words, show something concrete. A call site can expose two meanings of an API. A side-by-side comparison can settle a visual choice. Use the real environment when its constraints matter. If producing the evidence is substantial work, propose it as the next assignment.
+- If a competent implementer can choose using the agreed outcome, leave the choice with them. When only trying it will tell, identify what the attempt should reveal and which finding would justify revisiting the decision.
 
-The maintainer invokes the `triage` skill and describes what they want in natural language. Interpret the request and act. Examples:
+Adapt as the conversation develops. Follow a correction back to the assumption it changes and revisit affected decisions. A run of routine approvals is a cue to propose the remaining defaults together and reassess readiness. If the user keeps probing a particular detail, explore it with them. Neither reaction fixes how much discussion they will want on the next topic.
 
-- "Show me anything that needs my attention"
-- "Let's look at #42" (issue or PR)
-- "Move #42 to ready-for-agent"
-- "What's ready for agents to pick up?"
+## Recognise the handoff
 
-## Show what needs attention
+Imagine handing the work to someone who has never seen this conversation. Can they explain why it matters, attempt something useful, recognise success and tell which decisions are theirs? If so, **recommend handing it over now**. State what they can start and the important discretion they have. Make that exit visible once. If the user keeps exploring, follow them without repeating the offer after every answer. An unresolved detail earns another question only if its answer would change the attempt enough to justify waiting.
 
-Query the issue tracker and present three buckets, oldest first:
+If the full change is still unclear, find a useful independent part, a representative working example or an investigation whose answer would change the next decision. Name the remaining blocker if even that can't proceed.
 
-1. **Unlabeled**: never triaged.
-2. **`needs-triage`**: evaluation in progress.
-3. **`needs-info` with reporter activity since the last triage notes**: needs re-evaluation.
+When the user says enough, preserve the agreed scope and act on their direction. A request to prepare work ends with a brief. Implementation, delegation, merging and publication each depend on what the user has authorised.
 
-When PRs are in scope, include external PRs in these buckets and tag each line `[PR]` or `[issue]`. Discovery surfaces only *external* PRs (the tracker config defines who counts as external), so a collaborator's in-flight PR is not triage work. This filter is discovery-only; an explicitly named PR is always triaged regardless of author.
-
-Show counts and a one-line summary per item. Let the maintainer pick.
-
-## Triage a specific issue or PR
-
-1. **Gather context.** Read the full issue or PR (body, comments, labels, author, dates; for a PR, the diff too). Parse any prior triage notes so you don't re-ask resolved questions. Explore the codebase using the project's domain glossary, respecting ADRs in the area. Run two checks against the codebase: (a) **redundancy**: search for an existing implementation of the requested behavior by domain concept (not just the request's wording), and report where you looked. If found, it's an already-implemented `wontfix` (step 5). (b) **prior rejection**: read `.out-of-scope/*.md` and surface any that resembles this request.
-
-2. **Recommend.** Tell the maintainer your category and state recommendation with reasoning, plus a brief codebase summary relevant to the request (including whether it's already implemented). Wait for direction.
-
-3. **Verify the claim.** Check that the claim holds up. For a bug, reproduce it from the reporter's steps. For a PR, confirm the diff does what it claims: check it out, run the relevant tests or commands. Report what happened: confirmed (with code path), failed, or insufficient detail (a strong `needs-info` signal). A confirmed verification makes a much stronger agent brief.
-
-4. **Find a useful next step.** Do we understand enough about a good outcome for an agent to make a worthwhile attempt? If the whole feature is still unclear, consider a concrete first use case or an investigation that would inform the next decision. Resolve what you can from the project. Ask the maintainer only when missing information or authority blocks that step.
-
-5. **Apply the outcome:**
-   - `ready-for-agent`: post an agent brief comment ([AGENT_BRIEF.md](AGENT_BRIEF.md)).
-   - `ready-for-human`: same structure as an agent brief, but note why it can't be delegated (judgment calls, external access, design decisions, manual testing).
-   - `needs-info`: post triage notes (template below).
-   - For `wontfix`, close the issue, with the comment depending on *why*:
-     - **Already implemented**: the change already exists in the codebase. Point to where it lives; do **not** write to `.out-of-scope/` (that KB is for *rejected* requests, not built ones).
-     - **Rejected (bug)**: give a polite explanation, then close.
-     - **Rejected (enhancement)**: write to `.out-of-scope/`, link to it from a comment, then close ([OUT_OF_SCOPE.md](OUT_OF_SCOPE.md)).
-   - `needs-triage`: apply the role. Optional comment if there's partial progress.
-
-## Quick state override
-
-If the maintainer says "move #42 to ready-for-agent", apply the requested role directly. A label change alone needs no new brief.
-
-## Needs-info template
-
-```markdown
-## Triage Notes
-
-**What we've established so far:**
-
-- point 1
-- point 2
-
-**What we still need from you (@reporter):**
-
-- question 1
-- question 2
-```
-
-Capture relevant findings and decisions under "established so far" so the work isn't lost. Questions must be specific and actionable, not "please provide more info".
-
-## Resuming a previous session
-
-If prior triage notes exist on the issue or PR, read them, check whether the reporter has answered any outstanding questions, and present an updated picture before continuing. Don't re-ask resolved questions.
+- For an agreed assignment, use [AGENT_BRIEF.md](AGENT_BRIEF.md). Apply the agreed tracker outcome via [TRACKER.md](TRACKER.md) when applicable.
+- For a pause, leave a concise account of what is settled, what can proceed independently, what was deferred and the exact question or evidence to resume with. Use the existing ticket when asked to preserve it there. On return, reconcile this with current work before picking up the open question.

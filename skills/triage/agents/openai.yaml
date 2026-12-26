@@ -1,4 +1,4 @@
 interface:
-  short_description: "Move issues through triage roles"
+  short_description: "Explore a problem and decide what an agent can take on"
 policy:
   allow_implicit_invocation: false

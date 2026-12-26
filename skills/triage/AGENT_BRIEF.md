@@ -1,206 +1,34 @@
-# Writing Agent Briefs
+# Writing an agent brief
 
-An agent brief records the agreed assignment for an agent picking up the issue or PR later. Explain why the work matters and what would count as success. Keep tentative ideas distinguishable from requirements.
+Give a fresh agent enough context to act independently. Write for someone opening the ticket weeks later. Consolidate the current agreement, superseding obsolete proposals explicitly where they might mislead. Keep project details appropriate for the ticket's audience.
 
-For a PR, describe what remains to do on the existing diff. For an issue, the assignment can be an investigation, a first working example or the full change.
+Use as much of the following as earns its place. A small bug may take one paragraph.
 
-## Principles
+## Agent brief
 
-### Durability over precision
+Identify the category and summarise the assignment in the opening line.
 
-The issue may sit in `ready-for-agent` for days or weeks. The codebase will change in the meantime. Write the brief so it stays useful even as files are renamed, moved, or refactored.
-
-- Describe the intended behavior. Name specific types or signatures when they are part of the agreed contract.
-- **Don't** reference file paths: they go stale
-- **Don't** reference line numbers
-- **Don't** assume the current implementation structure will remain the same
-
-### Behavioral, not procedural
-
-Describe **what** the system should do, not **how** to implement it. The agent will explore the codebase fresh and make its own implementation decisions.
-
-- **Good:** "The `SkillConfig` type should accept an optional `schedule` field of type `CronExpression`"
-- **Bad:** "Open src/types/skill.ts and add a schedule field on line 42"
-- **Good:** "When a user runs the `triage` skill with no arguments, they should see a summary of issues needing attention"
-- **Bad:** "Add a switch statement in the main handler function"
-
-### Evidence of success
-
-Give a concrete way to recognise success for this step. For an investigation, say what we want to learn. Leave the choice of checks to the agent unless a particular check is required.
-
-- **Good:** "Running `gh issue list --label needs-triage` returns issues that have been through initial classification"
-- **Bad:** "Triage should work correctly"
-
-### Explicit scope boundaries
-
-Mention real limits on the assignment. Omit template sections that add nothing.
-
-## Template
-
-```markdown
-## Agent Brief
-
-**Category:** bug / enhancement
-**Summary:** one-line description of what needs to happen
-
-**Current behavior:**
-Describe what happens now. For bugs, this is the broken behavior.
-For enhancements, this is the status quo the feature builds on.
-
-**Desired behavior:**
-Describe what should happen after the agent's work is complete.
-Include edge cases that materially define the outcome.
-
-**Key interfaces:**
-- `TypeName`: what needs to change and why
-- `functionName()` return type: what it currently returns vs what it should return
-- Config shape: any new configuration options needed
-
-**Acceptance criteria:**
-- [ ] Specific, testable criterion 1
-- [ ] Specific, testable criterion 2
-- [ ] Specific, testable criterion 3
-
-**Out of scope:**
-- Thing that should NOT be changed or addressed in this issue
-- Adjacent feature that might seem related but is separate
-```
+- **Problem.** Who encounters it, what they are trying to do, what happens now and why it matters. Include a concrete example, reproduction or relevant findings. For a PR, describe what the diff already achieves and what remains.
+- **Assignment.** Say what to deliver this time and where to stop. Distinguish an investigation, a comparison or a trial with an acceptable partial result from a commitment to ship. For connected work, identify prerequisites and what can proceed independently.
+- **Decisions.** Preserve agreed behaviour, constraints, compatibility promises and deliberate compromises with their reasons. Name interfaces when they are part of the agreement. Prefer durable domain terms and observable behaviour to file locations, line numbers or instructions tied to today's implementation.
+- **Judgment.** Leave room to choose the implementation. Where a decision was deliberately left open, give the principle or example to decide by. Identify any finding that would invalidate the approach, what to bring back and what can continue meanwhile.
+- **Evidence.** Give concrete ways to recognise success at this stage. For an investigation, specify what to learn and what decision it informs. Leave the checks to the agent unless a particular check matters.
+- **Later.** Mention a broader ambition only when it explains a choice or prevents a misunderstanding. Keep future ideas and optional improvements out of acceptance criteria.
 
 ## Examples
 
-### Good agent brief (bug)
+### A bug ready now
 
-```markdown
-## Agent Brief
+> Search loses the active filter when a reader opens a result and returns. Reproduced with the date filter, including on the latest release. Preserve the query, filters and page on return. A fresh search should still start on page one. The implementer can choose how to store that state.
 
-**Category:** bug
-**Summary:** Skill description truncation drops mid-word, producing broken output
+### A large problem with a limited commitment
 
-**Current behavior:**
-When a skill description exceeds 1024 characters, it is truncated at exactly
-1024 characters regardless of word boundaries. This produces descriptions
-that end mid-word (e.g. "Use when the user wants to confi").
+> Editors need to compare proposed changes before publication. Eventually they may want a complete revision history. For this trial give them a read-only comparison of one draft with its published version, using the existing editor. Let them try a short correction and a long insertion. They should be able to identify what changed without reopening the original. Leave the layout to the implementer. If the editor has no stable published snapshot, report what it actually retains before designing new storage. Publication and history management can wait.
 
-**Desired behavior:**
-Truncation should break at the last word boundary before 1024 characters
-and append "..." to indicate truncation.
+### An investigation ready before the fix
 
-**Key interfaces:**
-- The `SkillMetadata` type's `description` field: no type change needed,
-  but the validation/processing logic that populates it needs to respect
-  word boundaries
-- Any function that reads SKILL.md frontmatter and extracts the description
+> Imports sometimes leave duplicate records after a timeout. Establish whether the server committed before the client retried. Trace one reproducible case across both sides and identify which component can recognise a repeated request. If reproduction fails, report what the evidence rules out and the smallest observation still missing. Leave retry policy and production changes for the next decision.
 
-**Acceptance criteria:**
-- [ ] Descriptions under 1024 chars are unchanged
-- [ ] Descriptions over 1024 chars are truncated at the last word boundary
-      before 1024 chars
-- [ ] Truncated descriptions end with "..."
-- [ ] The total length including "..." does not exceed 1024 chars
+### An external PR
 
-**Out of scope:**
-- Changing the 1024 char limit itself
-- Multi-line description support
-```
-
-### Good agent brief (enhancement)
-
-```markdown
-## Agent Brief
-
-**Category:** enhancement
-**Summary:** Add `.out-of-scope/` directory support for tracking rejected feature requests
-
-**Current behavior:**
-When a feature request is rejected, the issue is closed with a `wontfix` label
-and a comment. There is no persistent record of the decision or reasoning.
-Future similar requests require the maintainer to recall or search for the
-prior discussion.
-
-**Desired behavior:**
-Rejected feature requests should be documented in `.out-of-scope/<concept>.md`
-files that capture the decision, reasoning, and links to all issues that
-requested the feature. When triaging new issues, these files should be
-checked for matches.
-
-**Key interfaces:**
-- Markdown file format in `.out-of-scope/`: each file should have a
-  `# Concept Name` heading, a `**Decision:**` line, a `**Reason:**` line,
-  and a `**Prior requests:**` list with issue links
-- The triage workflow should read all `.out-of-scope/*.md` files early
-  and match incoming issues against them by concept similarity
-
-**Acceptance criteria:**
-- [ ] Closing a feature as wontfix creates/updates a file in `.out-of-scope/`
-- [ ] The file includes the decision, reasoning, and link to the closed issue
-- [ ] If a matching `.out-of-scope/` file already exists, the new issue is
-      appended to its "Prior requests" list rather than creating a duplicate
-- [ ] During triage, existing `.out-of-scope/` files are checked and surfaced
-      when a new issue matches a prior rejection
-
-**Out of scope:**
-- Automated matching (human confirms the match)
-- Reopening previously rejected features
-- Bug reports (only enhancement rejections go to `.out-of-scope/`)
-```
-
-### Good agent brief (PR)
-
-For a PR, "Current behavior" describes the state of the diff, and the brief asks the agent to finish or fix it rather than build from scratch.
-
-```markdown
-## Agent Brief
-
-**Category:** enhancement
-**Summary:** Finish the contributor's `--json` output flag for `triage list`
-
-**Current behavior:**
-The PR adds a `--json` flag that serializes the issue list to JSON. The happy
-path works and the diff matches the project's command structure. Two gaps
-remain: errors are still printed as human text (not JSON), and the new flag has
-no test coverage.
-
-**Desired behavior:**
-With `--json`, all output (including errors) is well-formed JSON on stdout,
-and the command's exit codes are unchanged. The existing human-readable output
-is untouched when the flag is absent.
-
-**Key interfaces:**
-- The command's error path should emit `{ "error": string }` under `--json`
-  instead of the plain-text error
-- Reuse the existing serializer the PR already added; don't introduce a second
-
-**Acceptance criteria:**
-- [ ] `triage list --json` emits valid JSON for both success and error cases
-- [ ] Exit codes match the non-JSON command
-- [ ] A test covers the `--json` success output and one error case
-- [ ] Default (non-JSON) output is byte-for-byte unchanged
-
-**Out of scope:**
-- Adding `--json` to any other command
-- Changing the JSON shape of the success payload the PR already defined
-```
-
-### Bad agent brief
-
-```markdown
-## Agent Brief
-
-**Summary:** Fix the triage bug
-
-**What to do:**
-The triage thing is broken. Look at the main file and fix it.
-The function around line 150 has the issue.
-
-**Files to change:**
-- src/triage/handler.ts (line 150)
-- src/types.ts (line 42)
-```
-
-This is bad because:
-- No category
-- Vague description ("the triage thing is broken")
-- References file paths and line numbers that will go stale
-- No acceptance criteria
-- No scope boundaries
-- No description of current vs desired behavior
+> The contributor's JSON option produces valid output for successful searches. Errors still emit prose. Finish the diff so scripts can read failures from the same stream as successes, with a JSON object containing an `error` string. Keep exit codes and ordinary text output unchanged. Cover both outcomes. Other commands are outside this request.
