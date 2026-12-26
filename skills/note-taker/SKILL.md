@@ -1,6 +1,7 @@
 ---
 name: note-taker
 description: "Use only when the user asks you to collect upcoming messages and wait for instructions. Handle requests to summarize or save an existing discussion directly."
+disable-model-invocation: true
 ---
 
 # Note Taker

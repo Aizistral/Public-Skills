@@ -1,6 +1,7 @@
 ---
 name: prototype
 description: Explore UI or other visual alternatives and preserve or retire revisions.
+disable-model-invocation: true
 ---
 
 # Prototype

@@ -1,6 +1,7 @@
 ---
 name: triage
 description: Categorise issues and external PRs, verify claims and brief an agent on the next step.
+disable-model-invocation: true
 ---
 
 # Triage

@@ -1,6 +1,7 @@
 ---
 name: copilot
 description: Work alongside the user on bounded coding edits with broad discretion, leaving changes uncommitted and skipping traditional validation and review.
+disable-model-invocation: true
 ---
 
 # Copilot
