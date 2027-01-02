@@ -28,7 +28,7 @@ The command is `slot`. It knows the thread from `T3CODE_THREAD_ID`, so only `slo
 
 ## Seeing and operating a program
 
-Work in a loop: act, then read the screenshot the action printed. A screenshot is the slot's whole screen, 1280Ã—720, so a point in it is the point to click.
+Work in a loop: act, then read the screenshot the action printed. A screenshot is the slot's whole screen at its current resolution, so a point in it is the point to click.
 
 - **Click with `slot click`,** which rests the pointer on the point for 0.2 seconds before it presses. Many programs work out what the pointer is over once per frame, and give a press that arrives before the next frame to whatever was under the pointer before. That covers a program that draws six frames a second or more. For a slower one, as a game while it loads, move the pointer first with `slot xdotool mousemove <x> <y>`, then `slot click` the same point. Everything else is `xdotool`'s own vocabulary:
 
