@@ -136,13 +136,22 @@ open() {
 }
 
 run() {
-    local n renderer="$default_renderer" log="" usage="usage: slot run [--renderer <name>] [--detach <log file>] -- <command>"
-    while [ "${1:-}" = --renderer ] || [ "${1:-}" = --detach ]; do
+    local n resolution="" geometry renderer="$default_renderer" log="" usage="usage: slot run [--resolution <width>x<height>] [--renderer <name>] [--detach <log file>] -- <command>"
+    while [ "${1:-}" != -- ]; do
         [ -n "${2:-}" ] || die "$usage"
-        case "$1" in --renderer) renderer="$2" ;; --detach) log="$2" ;; esac
+        case "$1" in
+            --resolution)
+                [[ "$2" =~ ^[1-9][0-9]{0,4}x[1-9][0-9]{0,4}$ ]] && (( ${2%x*} <= 32767 && ${2#*x} <= 32767 )) \
+                    || die "invalid resolution '$2' (expected WIDTHxHEIGHT, each from 1 to 32767)"
+                resolution="$2"
+                ;;
+            --renderer) renderer="$2" ;;
+            --detach) log="$2" ;;
+            *) die "$usage" ;;
+        esac
         shift 2
     done
-    [ "${1:-}" = -- ] && [ $# -gt 1 ] || die "$usage"
+    [ $# -gt 1 ] || die "$usage"
     shift
     [ -n "$renderer" ] && [ -n "${renderers[$renderer]:-}" ] || die "unknown renderer '$renderer'; this machine has: ${!renderers[*]}"
     [ -n "$me" ] || die "T3CODE_THREAD_ID is not set: slots belong to T3 Code threads"
@@ -162,9 +171,14 @@ run() {
     tidy
     n="$(slot_of "$me")" || die "could not tell whether this thread has a slot"
     if [ -z "$n" ]; then
+        [ -z "$resolution" ] || screen="${resolution}x24"
         open
     elif ! desktop_up "$n"; then
         die "the desktop of slot $n is down, and it was not renewed because programs may still run in it; run 'slot release' first"
+    elif [ -n "$resolution" ]; then
+        geometry="$(DISPLAY=":$(number "$n")" xdotool getdisplaygeometry)" || die "could not read the resolution of slot $n"
+        [ "${geometry/ /x}" = "$resolution" ] \
+            || die "slot $n is ${geometry/ /x}, requested $resolution; save your work and run 'slot release' before changing resolution"
     fi
     touch "$state/$n"
 
@@ -310,5 +324,5 @@ case "${1:-}" in
     status) status ;;
     tidy) lock; tidy ;;   # what the timer runs
     shot | click | xdotool) drive "$@" ;;
-    *) die "usage: slot run [--renderer <name>] [--detach <log file>] -- <command> | shot | click <x> <y> [left|middle|right] | xdotool <arguments> | release [<thread>] | status" ;;
+    *) die "usage: slot run [--resolution <width>x<height>] [--renderer <name>] [--detach <log file>] -- <command> | shot | click <x> <y> [left|middle|right] | xdotool <arguments> | release [<thread>] | status" ;;
 esac

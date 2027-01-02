@@ -11,7 +11,7 @@ The command is `slot`. It knows the thread from `T3CODE_THREAD_ID`, so only `slo
 
 | Command | Does |
 | --- | --- |
-| `slot run [--renderer <name>] [--detach <log file>] -- <command>` | Runs a command in this thread's slot, making the slot when the thread has none. Output and exit code are the command's own; detached, see below |
+| `slot run [--resolution <width>x<height>] [--renderer <name>] [--detach <log file>] -- <command>` | Runs a command in this thread's slot, making the slot when the thread has none. Output and exit code are the command's own; detached, see below |
 | `slot shot` | Takes a screenshot of the slot and prints its path |
 | `slot click <x> <y> [left\|middle\|right]` | Clicks at a point of the screenshot, then takes a screenshot |
 | `slot xdotool <arguments>` | Runs `xdotool` on the slot's display, then takes a screenshot |
@@ -20,13 +20,15 @@ The command is `slot`. It knows the thread from `T3CODE_THREAD_ID`, so only `slo
 
 - **Start every windowed program through `slot run`.** Started any other way, it may open on the user's screen. Only through `slot run` does it land on the slot's display, count as the slot's program and stop with the slot. A background service that is already running, such as a Gradle daemon, starts its children outside the slot, so start the service inside the slot too: `slot run -- ./gradlew --no-daemon runClient`. Work that opens no window, such as a build, needs no slot.
 - **`slot run` stays in the foreground.** For a program that keeps running, such as a game, add `--detach <log file>`: the command returns once the launch is out of the caller's reach in the slot, which does not mean the program started. Its output goes to the file, start errors included; `slot status` shows whether it runs. Never put `slot run` in the background yourself, with `&`, `nohup` or `setsid`: a tool may stop what its command leaves behind before it has detached, and nothing reports that.
+- **Choose the resolution on the first run.** A new slot defaults to 1280×720. For Full HD, use `slot run --resolution 1920x1080 --detach client.log -- ./gradlew --no-daemon runClient`. This sets the desktop size. Once Minecraft is ready, use `slot xdotool key F11` if it is windowed, then `slot shot` once the game fills the screen.
+- **Later runs share the same screen.** Omit `--resolution` or repeat the same size. A different size fails before the program starts. To change it, save your work, run `slot release` (which closes every program in the slot), then start a new slot with the size you want.
 - **Renderers** are the machine's ways to draw OpenGL: its GPUs by name, and `cpu`. `slot status` lists them and names the default; the machine's notes on slots, which its global instructions name, say which suits what. The choice holds for one `slot run` and does not reach a program that draws with Vulkan.
 - **File choosers escape the slot.** A slot shares the user's session bus, so a program that asks the desktop portal for its file chooser, as Chromium-based browsers do, gets the dialog on the user's screen, while nothing shows in the slot. Reach the file another way, as by a path typed into the program or a setting written to its files; where only the dialog will do, and the user has told you to work on their screen, answer it there with `desk`.
 - **Release the slot when the GUI work is done.** A slot with nothing running closes by itself after about 30 minutes; the next `slot run` makes a new one with another number, since a number is not given out twice before a reboot. Slots do not survive a reboot.
 
 ## Seeing and operating a program
 
-Work in a loop: act, then read the screenshot the action printed. A screenshot is the slot's whole screen, 1280×720, so a point in it is the point to click.
+Work in a loop: act, then read the screenshot the action printed. A screenshot is the slot's whole screen, 1280Ã—720, so a point in it is the point to click.
 
 - **Click with `slot click`,** which rests the pointer on the point for 0.2 seconds before it presses. Many programs work out what the pointer is over once per frame, and give a press that arrives before the next frame to whatever was under the pointer before. That covers a program that draws six frames a second or more. For a slower one, as a game while it loads, move the pointer first with `slot xdotool mousemove <x> <y>`, then `slot click` the same point. Everything else is `xdotool`'s own vocabulary:
 
